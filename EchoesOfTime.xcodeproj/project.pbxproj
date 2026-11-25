@@ -30,6 +30,7 @@
 		35A01D2E19EB50CEB96AF42D /* demo_en_wed_church.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 6E1068E4CDA33CF634290577 /* demo_en_wed_church.jpg */; };
 		38CC9E01FDBCDE9296BD9EFE /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2686615E1FC42CE884FD927 /* LibraryView.swift */; };
 		3E77E11D66B58F5E9F43A908 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 22FC21E98453DBD2FA05813E /* Localizable.strings */; };
+		A0B1C2D3E4F5061728394A01 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = B0C1D2E3F405162738495A02 /* InfoPlist.strings */; };
 		41E9B9E6C90CA7A081A2ABDD /* demo_zh_cover.jpg in Resources */ = {isa = PBXBuildFile; fileRef = C30AA11A26B7BAABC1CD9E11 /* demo_zh_cover.jpg */; };
 		4283B67A015E9DB6A30D5D30 /* demo_zh_later.jpg in Resources */ = {isa = PBXBuildFile; fileRef = F7A1B4D7CAC4885788015F6B /* demo_zh_later.jpg */; };
 		42EA9C73A9E1335B091A813B /* RecorderSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A51208CC9EE0722B26277A48 /* RecorderSheet.swift */; };
@@ -193,6 +194,7 @@
 		F2A3B4C5D60718293A4B5C6D /* NodePickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodePickerSheet.swift; sourceTree = "<group>"; };
 		F3A4B5C6D708293A4B5C6D7E /* PhotoSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoSheets.swift; sourceTree = "<group>"; };
 		F3B8167C3AF00C3ABB09B71D /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		B0C1D2E3F405162738495A02 /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		F5061728394A5B6C7D8E9FA0 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F7A1B4D7CAC4885788015F6B /* demo_zh_later.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo_zh_later.jpg; sourceTree = "<group>"; };
 		F866A4581C746BD68724F4F5 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -350,6 +352,7 @@
 				BA858E2B385A89DFB8181BBB /* BGM */,
 				2F720CFBC08660AFD5FA0C27 /* DemoPhotos */,
 				22FC21E98453DBD2FA05813E /* Localizable.strings */,
+				B0C1D2E3F405162738495A02 /* InfoPlist.strings */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -472,6 +475,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3E77E11D66B58F5E9F43A908 /* Localizable.strings in Resources */,
+				A0B1C2D3E4F5061728394A01 /* InfoPlist.strings in Resources */,
 				E4F5061728394A5B6C7D8E9F /* PrivacyInfo.xcprivacy in Resources */,
 				7C3E9A1B4D5F607182930A1B /* Assets.xcassets in Resources */,
 				578E9E8112EA5DEE8368C039 /* bgm_demo.m4a in Resources */,
@@ -661,7 +665,6 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = X9VPKA62VN;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = EchoesOfTime/Info.plist;
