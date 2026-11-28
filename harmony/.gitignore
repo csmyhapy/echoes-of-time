@@ -11,3 +11,11 @@ local.properties
 # IDE
 /.idea
 /entry/.preview
+
+# 发布签名私钥库 / CSR / 证书 / Profile（禁止入库）
+keystore/
+**/keystore.properties
+*.p12
+*.csr
+*.cer
+*.p7b

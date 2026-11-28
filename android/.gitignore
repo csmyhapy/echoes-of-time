@@ -11,3 +11,10 @@ local.properties
 .idea/
 *.iml
 captures/
+
+# 发布签名私钥库与口令（禁止入库）
+keystore/
+**/keystore.properties
+*.jks
+*.keystore
+*.p12

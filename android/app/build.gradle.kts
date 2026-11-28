@@ -21,14 +21,20 @@ android {
 
     signingConfigs {
         create("releaseConfig") {
-            // 正式发布前替换为你的 keystore；缺失时 release 走 debug 签名以便自测
-            val ksPath = System.getenv("ECHO_KEYSTORE") ?: rootProject.file("keystore/echo-release.jks").absolutePath
-            val ksFile = file(ksPath)
+            // 优先读环境变量；否则读本地 keystore/keystore.properties（已被 .gitignore 忽略，不入库）
+            // 私钥库缺失时 release 回退 debug 签名以便自测，正式上架前必须确认使用 release 签名
+            val propsFile = rootProject.file("keystore/keystore.properties")
+            val props = java.util.Properties()
+            if (propsFile.exists()) props.load(propsFile.inputStream())
+            val ksPath = System.getenv("ECHO_KEYSTORE")
+                ?: props.getProperty("storeFile")
+                ?: "keystore/echo-release.jks"
+            val ksFile = rootProject.file(ksPath)
             if (ksFile.exists()) {
                 storeFile = ksFile
-                storePassword = System.getenv("ECHO_STORE_PASSWORD") ?: ""
-                keyAlias = System.getenv("ECHO_KEY_ALIAS") ?: "echo"
-                keyPassword = System.getenv("ECHO_KEY_PASSWORD") ?: ""
+                storePassword = System.getenv("ECHO_STORE_PASSWORD") ?: props.getProperty("storePassword") ?: ""
+                keyAlias = System.getenv("ECHO_KEY_ALIAS") ?: props.getProperty("keyAlias") ?: "echo"
+                keyPassword = System.getenv("ECHO_KEY_PASSWORD") ?: props.getProperty("keyPassword") ?: ""
             }
         }
     }

@@ -43,6 +43,19 @@ backup_*/
 # 本机签名配置（含证书口令与本机路径，每台机器不同，不入库）
 harmony/build-profile.json5
 
+# 安卓发布签名私钥库与口令（绝对禁止入库，丢失将无法覆盖升级）
+android/keystore/
+**/keystore.properties
+*.jks
+*.keystore
+*.p12
+
+# 鸿蒙发布签名材料（私钥库/CSR/证书/Profile，禁止入库）
+harmony/keystore/
+*.csr
+*.cer
+*.p7b
+
 # 商店截图与临时对比素材
 截图/
 _pdf_compare/

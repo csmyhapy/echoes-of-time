@@ -668,7 +668,7 @@
 				DEVELOPMENT_TEAM = X9VPKA62VN;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = EchoesOfTime/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -689,7 +689,7 @@
 				DEVELOPMENT_TEAM = X9VPKA62VN;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = EchoesOfTime/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
