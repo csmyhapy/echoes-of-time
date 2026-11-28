@@ -107,14 +107,18 @@ struct RootView: View {
             }
         }
 
-        // 库里只有示例、且语言不匹配：换成当前语言的示例（正式档案不受影响）
+        // 示例档案语言与当前界面语言不一致：换成当前语言那份。
+        // 只处理 isDemo 记录，正式档案一律不动；不再要求「库里只有一份档案」，
+        // 否则只要多一条记录（空档案、导入的档案包等）就会静默不替换。
         let demos = persons.filter { $0.isDemo }
-        if persons.count == 1, demos.count == 1,
-           let only = demos.first,
-           let demoLanguage = DemoData.demoLanguage(of: only),
-           demoLanguage != appState.language {
-            MediaStore.deleteFolder(for: only.id)
-            context.delete(only)
+        let hasCurrentDemo = demos.contains { DemoData.demoLanguage(of: $0) == appState.language }
+        if !hasCurrentDemo,
+           let stale = demos.first(where: {
+               guard let demoLanguage = DemoData.demoLanguage(of: $0) else { return false }
+               return demoLanguage != appState.language
+           }) {
+            MediaStore.deleteFolder(for: stale.id)
+            context.delete(stale)
             try? context.save()
             DemoData.insert(into: context, language: appState.language)
         }
