@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -24,7 +26,7 @@ android {
             // 优先读环境变量；否则读本地 keystore/keystore.properties（已被 .gitignore 忽略，不入库）
             // 私钥库缺失时 release 回退 debug 签名以便自测，正式上架前必须确认使用 release 签名
             val propsFile = rootProject.file("keystore/keystore.properties")
-            val props = java.util.Properties()
+            val props = Properties()
             if (propsFile.exists()) props.load(propsFile.inputStream())
             val ksPath = System.getenv("ECHO_KEYSTORE")
                 ?: props.getProperty("storeFile")
@@ -48,8 +50,8 @@ android {
         }
         release {
             buildConfigField("boolean", "FORCE_PRO", "false")
-            isMinifyEnabled = false
-            isShrinkResources = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             val ks = signingConfigs.getByName("releaseConfig")
             if (ks.storeFile?.exists() == true) signingConfig = ks
