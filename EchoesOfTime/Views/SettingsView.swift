@@ -222,9 +222,27 @@ struct SettingsView: View {
             for url in urls {
                 do {
                     let outcome = try ArchiveImporter.importArchive(at: url, context: context)
+                    if outcome.duplicateSkipped {
+                        lines.append("\(outcome.personName) · already exists, skipped")
+                        continue
+                    }
                     var line = "\(outcome.personName) · \(outcome.nodeCount) chapters · \(outcome.photoCount) photos"
                     if outcome.skippedPhotos > 0 {
                         line += " · \(outcome.skippedPhotos) missing"
+                    }
+                    if outcome.skippedCovers > 0 {
+                        line += " · \(outcome.skippedCovers) cover missing"
+                    }
+                    line += " · \(outcome.voiceCount) voices"
+                    if outcome.skippedVoices > 0 {
+                        line += " · \(outcome.skippedVoices) voice missing"
+                    }
+                    if outcome.skippedPhotoAudio > 0 {
+                        line += " · \(outcome.skippedPhotoAudio) photo voice missing"
+                    }
+                    line += " · \(outcome.messageCount) messages"
+                    if outcome.sameNameExists {
+                        line += " · name already exists"
                     }
                     lines.append(line)
                 } catch {

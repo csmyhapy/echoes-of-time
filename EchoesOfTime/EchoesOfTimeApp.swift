@@ -63,6 +63,8 @@ struct RootView: View {
             #if DEBUG
             importDebugArchivesIfNeeded()
             applyDebugCoverAndBgm()
+            debugBackupRoundtrip()
+            debugDuplicateCheck()
             #endif
         }
         .onChange(of: scenePhase) { _, phase in
@@ -231,6 +233,108 @@ struct RootView: View {
                 try? context.save()
             }
         }
+    }
+
+    /// DEBUG：档案包 导出→删档→导入 闭环自检，前后快照写入 Documents/debug-roundtrip.txt
+    @MainActor
+    private func debugBackupRoundtrip() {
+        guard ProcessInfo.processInfo.arguments.contains("debug-backup-roundtrip") else { return }
+        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let reportURL = docs.appendingPathComponent("debug-roundtrip.txt")
+
+        func snapshot(_ person: Person) -> [String] {
+            var lines: [String] = []
+            lines.append("name=\(person.name)")
+            let unassigned = person.photos.filter { $0.node == nil && $0.taggedNodeIDs.isEmpty }.count
+            lines.append("photos=\(person.photos.count) unassigned=\(unassigned) voices=\(person.voiceNotes.count) messages=\(person.messages.count)")
+            let vp = person.voiceNotes.filter { $0.scope == .person }.count
+            let vn = person.voiceNotes.filter { $0.scope == .node }.count
+            let vph = person.voiceNotes.filter { $0.scope == .photo }.count
+            let pv = person.photos.filter { $0.audioFileName != nil }.count
+            lines.append("voices person=\(vp) node=\(vn) photo=\(vph) | photoVoices=\(pv)")
+            lines.append("bgm=\(person.bgmFileName ?? "nil") title=\(person.bgmTitle ?? "nil")")
+            for node in person.nodes.sorted(by: { Node.displaysBefore($0, $1) }) {
+                let count = person.photos.filter { $0.belongs(to: node) }.count
+                lines.append("node[\(node.name)]=\(count)")
+            }
+            return lines
+        }
+
+        let persons = (try? context.fetch(FetchDescriptor<Person>())) ?? []
+        guard !persons.isEmpty else {
+            try? "no person".write(to: reportURL, atomically: true, encoding: .utf8)
+            return
+        }
+
+        // debug-multitag：给第一份档案的第一张照片额外挂到第二个章节，验证多章节标签还原
+        if ProcessInfo.processInfo.arguments.contains("debug-multitag"),
+           let p = persons.first,
+           let n1 = p.nodes.first,
+           let n2 = p.nodes.dropFirst().first,
+           let photo = p.photos.first {
+            photo.node = n1
+            photo.setTaggedNodes([n1, n2])
+            try? context.save()
+        }
+
+        var sections: [String] = []
+        for person in persons {
+            let name = person.name
+            let before = snapshot(person)
+
+            guard let archiveURL = ArchiveExporter.makeArchive(for: person) else {
+                sections.append("=== \(name) ===\nexport failed")
+                continue
+            }
+
+            let pid = person.id
+            MediaStore.deleteFolder(for: pid)
+            context.delete(person)
+            try? context.save()
+
+            let outcome = try? ArchiveImporter.importArchive(at: archiveURL, context: context)
+
+            let afterPersons = (try? context.fetch(FetchDescriptor<Person>())) ?? []
+            let restored = afterPersons.first { $0.name == name }
+            let after = restored.map { snapshot($0) } ?? ["import failed / not found"]
+
+            var section = "=== \(name) ===\nBEFORE\n" + before.joined(separator: "\n")
+                + "\n\nAFTER\n" + after.joined(separator: "\n")
+            if let o = outcome {
+                section += "\noutcome: \(o.nodeCount) nodes, \(o.photoCount) photos, \(o.skippedPhotos) skipped, \(o.voiceCount) voices, \(o.skippedVoices) voice missing, \(o.messageCount) messages"
+            }
+            sections.append(section)
+        }
+
+        try? sections.joined(separator: "\n\n---\n").write(to: reportURL, atomically: true, encoding: .utf8)
+    }
+
+    /// DEBUG：同源重复导入自检——不删档，把首份非 demo 档案导出后再次导入，核对是否被跳过
+    @MainActor
+    private func debugDuplicateCheck() {
+        guard ProcessInfo.processInfo.arguments.contains("debug-duplicate") else { return }
+        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let reportURL = docs.appendingPathComponent("debug-duplicate.txt")
+
+        let persons = (try? context.fetch(FetchDescriptor<Person>())) ?? []
+        guard let person = persons.first(where: { !$0.isDemo }) ?? persons.first else {
+            try? "no person".write(to: reportURL, atomically: true, encoding: .utf8)
+            return
+        }
+        let beforeCount = persons.count
+        guard let archiveURL = ArchiveExporter.makeArchive(for: person) else {
+            try? "export failed".write(to: reportURL, atomically: true, encoding: .utf8)
+            return
+        }
+
+        let outcome = try? ArchiveImporter.importArchive(at: archiveURL, context: context)
+        let afterCount = (try? context.fetch(FetchDescriptor<Person>()))?.count ?? 0
+
+        var report = "before=\(beforeCount) after=\(afterCount)"
+        if let o = outcome {
+            report += "\nduplicateSkipped=\(o.duplicateSkipped) sameName=\(o.sameNameExists) photos=\(o.photoCount)"
+        }
+        try? report.write(to: reportURL, atomically: true, encoding: .utf8)
     }
     #endif
 }

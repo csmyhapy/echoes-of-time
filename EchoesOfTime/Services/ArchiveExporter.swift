@@ -16,15 +16,28 @@ enum ArchiveExporter {
         var entries: [(String, Data)] = [("data.json", json)]
 
         let folder = MediaStore.folder(for: person.id)
-        if let contents = try? FileManager.default.contentsOfDirectory(
+        if let files = try? FileManager.default.contentsOfDirectory(
             at: folder,
-            includingPropertiesForKeys: [.isDirectoryKey],
+            includingPropertiesForKeys: [.isDirectoryKey, .isRegularFileKey],
             options: [.skipsHiddenFiles]
         ) {
-            for fileURL in contents {
-                let isDir = (try? fileURL.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) ?? false
-                guard !isDir, let data = try? Data(contentsOf: fileURL) else { continue }
-                entries.append(("media/" + fileURL.lastPathComponent, data))
+            // 递归遍历（兼容目录下可能存在的子目录），包内保留相对路径
+            var stack: [URL] = files
+            while let dir = stack.popLast() {
+                let values = try? dir.resourceValues(forKeys: [.isDirectoryKey, .isRegularFileKey])
+                if values?.isDirectory == true {
+                    if let sub = try? FileManager.default.contentsOfDirectory(
+                        at: dir,
+                        includingPropertiesForKeys: [.isDirectoryKey],
+                        options: [.skipsHiddenFiles]
+                    ) {
+                        stack.append(contentsOf: sub)
+                    }
+                    continue
+                }
+                guard let data = try? Data(contentsOf: dir) else { continue }
+                let rel = dir.path.replacingOccurrences(of: folder.path + "/", with: "")
+                entries.append(("media/" + rel, data))
             }
         }
 
@@ -43,41 +56,70 @@ enum ArchiveExporter {
     // MARK: - DTO
 
     private static func makeDTO(for person: Person) -> PersonArchiveDTO {
-        let nodes = person.nodes
-            .sorted { $0.sortOrder < $1.sortOrder }
-            .map { node in
-                NodeArchiveDTO(
-                    name: node.name,
-                    yearRange: node.yearRange,
-                    summary: node.summary,
-                    story: node.story,
-                    coverImageFileName: node.coverImageFileName,
-                    sortOrder: node.sortOrder,
-                    isVisible: node.isVisible,
-                    photos: node.photos
-                        .sorted { $0.sortOrder < $1.sortOrder }
-                        .map { photo in
-                            PhotoArchiveDTO(
-                                imageFileName: photo.imageFileName,
-                                audioFileName: photo.audioFileName,
-                                caption: photo.caption,
-                                story: photo.story,
-                                tags: photo.tags,
-                                sortOrder: photo.sortOrder,
-                                pairWithNext: photo.pairWithNext
-                            )
-                        }
-                )
-            }
+        let sortedNodes = person.nodes.sorted { $0.sortOrder < $1.sortOrder }
+
+        // 节点：包内 ID 直接用本机 UUID 字符串，导入后按 ID 重映射章节关联
+        let nodes = sortedNodes.map { node in
+            NodeArchiveDTO(
+                id: node.id.uuidString,
+                name: node.name,
+                yearRange: node.yearRange,
+                summary: node.summary,
+                story: node.story,
+                coverImageFileName: node.coverImageFileName,
+                sortOrder: node.sortOrder,
+                webOrder: node.webOrder,
+                isVisible: node.isVisible,
+                createdAt: node.createdAt,
+                photos: []
+            )
+        }
+
+        // 照片全集：以 person.photos 为准、按文件名去重，避免只按主章节关系漏照片
+        var seenFileNames: Set<String> = []
+        var allPhotos: [PhotoArchiveDTO] = []
+        var unassigned: [PhotoArchiveDTO] = []
+
+        for photo in person.photos.sorted(by: { $0.sortOrder < $1.sortOrder }) {
+            if seenFileNames.contains(photo.imageFileName) { continue }
+            seenFileNames.insert(photo.imageFileName)
+
+            // 归属章节 = 主章节 + 标签章节，去重后用包内 ID 列出
+            var nodeIDs: [String] = []
+            if let main = photo.node?.id.uuidString { nodeIDs.append(main) }
+            nodeIDs.append(contentsOf: photo.taggedNodeIDs.map { $0.uuidString })
+            nodeIDs = Array(Set(nodeIDs))
+
+            let dto = PhotoArchiveDTO(
+                id: photo.id.uuidString,
+                imageFileName: photo.imageFileName,
+                audioFileName: photo.audioFileName,
+                caption: photo.caption,
+                story: photo.story,
+                tags: photo.tags,
+                nodeIDs: nodeIDs,
+                primaryNodeID: photo.node?.id.uuidString,
+                sortOrder: photo.sortOrder,
+                pairWithNext: photo.pairWithNext,
+                createdAt: photo.createdAt
+            )
+            allPhotos.append(dto)
+            if nodeIDs.isEmpty { unassigned.append(dto) }
+        }
+
+        // 节点内嵌 photos 留空：新格式照片全集在 person.photos，按 nodeIDs 还原归属；
+        // 旧版 / 网站包的内嵌照片由导入侧回退路径读取。
 
         let voices = person.voiceNotes
             .sorted { $0.createdAt < $1.createdAt }
             .map { note in
                 VoiceArchiveDTO(
+                    id: note.id.uuidString,
                     scope: note.scopeRaw,
                     targetID: note.targetID?.uuidString,
                     audioFileName: note.audioFileName,
-                    duration: note.duration
+                    duration: note.duration,
+                    createdAt: note.createdAt
                 )
             }
 
@@ -86,10 +128,14 @@ enum ArchiveExporter {
             .sorted { $0.createdAt < $1.createdAt }
             .map { msg in
                 MessageArchiveDTO(
+                    id: msg.id.uuidString,
+                    parentID: msg.parentID?.uuidString,
                     userName: msg.userName,
                     content: msg.content,
                     role: msg.role,
                     createdAt: msg.createdAt,
+                    nodeID: msg.node?.id.uuidString,
+                    photoID: msg.photo?.id.uuidString,
                     nodeName: msg.node?.name,
                     photoCaption: msg.photo?.caption,
                     isPersonLevel: msg.node == nil && msg.photo == nil
@@ -100,14 +146,20 @@ enum ArchiveExporter {
             app: "EchoesOfTime",
             version: 1,
             exportedAt: Date(),
+            personID: person.id.uuidString,
             name: person.name,
             birthYear: person.birthYear,
             summary: person.summary,
             story: person.story,
             coverImageFileName: person.coverImageFileName,
+            bgmFileName: person.bgmFileName,
+            bgmTitle: person.bgmTitle,
+            createdAt: person.createdAt,
             nodes: nodes,
+            photos: allPhotos,
             voiceNotes: voices,
-            messages: messages
+            messages: messages,
+            unassignedPhotos: unassigned
         )
     }
 }
@@ -118,12 +170,20 @@ struct PersonArchiveDTO: Codable {
     var app: String
     var version: Int
     var exportedAt: Date
+    /// 原始档案 UUID（包内稳定 ID），导入时用于识别同源重复档案
+    var personID: String? = nil
     var name: String
     var birthYear: String
     var summary: String
     var story: String
     var coverImageFileName: String?
+    /// 自定义背景音乐文件名与曲名（旧包缺失时导入侧回退默认示例曲）
+    var bgmFileName: String? = nil
+    var bgmTitle: String? = nil
+    var createdAt: Date? = nil
     var nodes: [NodeArchiveDTO]
+    /// 照片全集（新格式）：每张照片只序列化一次，归属章节见 PhotoArchiveDTO.nodeIDs
+    var photos: [PhotoArchiveDTO]? = nil
     var voiceNotes: [VoiceArchiveDTO]
     var messages: [MessageArchiveDTO]
     /// 只在照片库、未分配到任何章节的照片（网站 tags 为空的那批）
@@ -131,6 +191,8 @@ struct PersonArchiveDTO: Codable {
 }
 
 struct NodeArchiveDTO: Codable {
+    /// 包内稳定 ID（本机 UUID 字符串），导入后按此重映射章节关联
+    var id: String? = nil
     /// 来源网站的节点 ID，导入时用于把照片的多章节标签映射回本机节点
     var webID: Int? = nil
     var name: String
@@ -139,35 +201,55 @@ struct NodeArchiveDTO: Codable {
     var story: String
     var coverImageFileName: String?
     var sortOrder: Int
+    var webOrder: Int? = nil
     var isVisible: Bool
+    var createdAt: Date? = nil
     var photos: [PhotoArchiveDTO]
 }
 
 struct PhotoArchiveDTO: Codable {
+    /// 包内稳定 ID（本机 UUID 字符串），导入后用于语音 / 留言回填关联
+    var id: String? = nil
     var imageFileName: String
     var audioFileName: String?
     var caption: String
     var story: String
+    /// 旧版逗号分隔标签串（保留兼容，新逻辑以 nodeIDs 为准）
     var tags: String
+    /// 全部归属章节的包内 ID（主章节 + 多章节标签），导入后映射为新节点
+    var nodeIDs: [String]? = nil
+    /// 主章节包内 ID（与 node 主关系对应），缺省回退到 nodeIDs 第一个
+    var primaryNodeID: String? = nil
     var sortOrder: Int
     /// 导出画册时与下一张并排（旧档案缺省为 false）
     var pairWithNext: Bool? = nil
+    var createdAt: Date? = nil
     /// 来源网站的 tags 字段（可属于多个章节），导入时映射为 App 内的节点 UUID 列表
     var webNodeIDs: [Int]? = nil
 }
 
 struct VoiceArchiveDTO: Codable {
+    /// 包内稳定 ID（本机 UUID 字符串）
+    var id: String? = nil
     var scope: String
     var targetID: String?
     var audioFileName: String
     var duration: Int
+    var createdAt: Date? = nil
 }
 
 struct MessageArchiveDTO: Codable {
+    /// 包内稳定 ID（本机 UUID 字符串）
+    var id: String? = nil
+    /// 回复父留言的包内 ID（层级保留，旧包为 nil）
+    var parentID: String? = nil
     var userName: String
     var content: String
     var role: String
     var createdAt: Date
+    /// 优先按稳定 ID 关联；名称 / caption 仅作旧包兜底
+    var nodeID: String? = nil
+    var photoID: String? = nil
     var nodeName: String?
     var photoCaption: String?
     var isPersonLevel: Bool
