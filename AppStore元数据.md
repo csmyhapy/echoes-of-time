@@ -124,7 +124,7 @@ Build a loved one's archive chapter by chapter, add photos and voice narration, 
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 演示账号       | 不需要（无登录、无账号），选 "Sign-in required: No"                                                                                                                                                                                                       |
 | 联系人姓名 / 邮箱 | 填开发者本人 /support@lifememory.life                                                                                                                                                                                                             |
-| 备注（Notes）  | "This is an offline, local-only app with no account, no server, and no network calls. All content is stored on the device. In-app purchases are processed by Apple. A built-in demo archive is available on launch; no credentials needed." |
+| 备注（Notes）  | ⚠️ 此行仅为早期短口径，**已废弃**；粘贴请用《AppStore审核补救_2.1信息不足.md》第一节 6 段结构化终稿（后台现行 3859 字符版，含第 7 节 Pro 付费路径）。 |
 | 联系电话       | 选填                                                                                                                                                                                                                                          |
 
 ## 八、内购商品

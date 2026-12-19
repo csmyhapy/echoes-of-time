@@ -384,7 +384,7 @@ enum ArchiveImporter {
                 userName: ArchiveText.inline(msgDTO.userName),
                 content: ArchiveText.clean(msgDTO.content),
                 role: msgDTO.role,
-                createdAt: msgDTO.createdAt
+                createdAt: msgDTO.createdAt ?? .now
             )
             message.person = person
             // 章节关联：稳定 ID 优先，名称兜底

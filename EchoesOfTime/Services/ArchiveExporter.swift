@@ -246,7 +246,8 @@ struct MessageArchiveDTO: Codable {
     var userName: String
     var content: String
     var role: String
-    var createdAt: Date
+    /// 部分第三方包留言缺时间，放宽为可选；导入时缺失兜底 .now
+    var createdAt: Date? = nil
     /// 优先按稳定 ID 关联；名称 / caption 仅作旧包兜底
     var nodeID: String? = nil
     var photoID: String? = nil

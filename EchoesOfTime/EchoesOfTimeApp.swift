@@ -145,10 +145,18 @@ struct RootView: View {
             try? context.save()
         }
 
+        var outcomes: [ArchiveImporter.Outcome] = []
         for url in zips {
-            _ = try? ArchiveImporter.importArchive(at: url, context: context)
+            if let outcome = try? ArchiveImporter.importArchive(at: url, context: context) {
+                outcomes.append(outcome)
+            }
             try? FileManager.default.removeItem(at: url)
         }
+        let report = outcomes.map { o in
+            "\(o.personName) | nodes=\(o.nodeCount) photos=\(o.photoCount) skippedPhotos=\(o.skippedPhotos) voices=\(o.voiceCount) skippedVoices=\(o.skippedVoices) messages=\(o.messageCount) skippedCovers=\(o.skippedCovers) skippedPhotoAudio=\(o.skippedPhotoAudio)"
+        }
+        try? report.joined(separator: "\n").write(to: docs.appendingPathComponent("debug-import.txt"),
+                                                atomically: true, encoding: .utf8)
     }
 
     /// 调试用：验证「设为章节封面」与「BGM 曲名」两条链路

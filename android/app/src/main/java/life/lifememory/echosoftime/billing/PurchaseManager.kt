@@ -80,7 +80,7 @@ class PurchaseManager(context: Context) {
             .build()
         billing?.queryProductDetailsAsync(params) { res, details ->
             if (res.responseCode == BillingClient.BillingResponseCode.OK) {
-                productDetails = details
+                productDetails = details.productDetailsList ?: emptyList()
             }
         }
     }

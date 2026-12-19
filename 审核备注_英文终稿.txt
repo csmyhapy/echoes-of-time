@@ -1,0 +1,68 @@
+App Review Notes — Echoes of Time: My Story, Version 1.0.0 (3)
+
+1. ACCESS / DEMO
+No account, login, or sign-up is required. The app opens directly into a built-in
+fictional demo archive ("Eleanor") that reviewers can browse without any credentials.
+All content is stored locally on the device; there is no server, cloud account, or
+network login. Sign-in required: No. No demo account or password is needed.
+
+2. PURPOSE, AUDIENCE, AND VALUE
+Echoes of Time is a private family memory book. Adult children or relatives build a
+life archive for a parent or grandparent: arrange chapters by era, add photos with
+written stories, record voice narration, and leave family messages. A Reader mode
+provides a large-text, read-only view so older relatives can browse and listen on
+their own. The app preserves a person's photographs, voices, and anecdotes on the
+device, offline, without tracking. The target audience is families documenting a
+parent's or grandparent's life story.
+
+3. MAIN FEATURES AND HOW TO REACH THEM
+- Library: list of person archives; the built-in demo appears on first launch.
+- Person detail: cover photo, person-level voice note, chapters, and a statistics
+  overview.
+- Chapter: add photos, write captions, record a voice note, and leave messages.
+- Photo detail: view the photo, play its voice note, and read or leave messages.
+- Mode switch: Editor (editable) and Reader (large text, read-only).
+- Settings: language (10 supported languages), optional Face ID lock, restore
+  purchases, and archive backup import/export.
+- Free tier: browse the built-in demo. Starter (basic) is limited to 5 chapters,
+  80 photos, 3 voice notes, and 3 messages. Full (pro) unlocks unlimited content,
+  sharing, PDF memory-book export, and archive backup/restore.
+
+4. EXTERNAL SERVICES AND THIRD-PARTY PLATFORMS
+There is no backend, data provider, authentication service, AI service, analytics
+SDK, advertising SDK, or crash-reporting framework. The only external dependency is
+Apple In-App Purchase. The three non-consumable products are:
+- life.lifememory.echosoftime.basic
+- life.lifememory.echosoftime.upgrade_full
+- life.lifememory.echosoftime.full
+Payments are processed entirely by Apple; the app never receives or stores payment
+details.
+
+5. REGIONAL DIFFERENCES
+Features and content are identical across all regions. Only in-app purchase pricing
+follows regional price tiers. There is no region-restricted content, login, or
+server endpoint.
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+This is not a regulated industry. The built-in demo archive is fictional. The demo
+portraits and photographs are AI-generated fictional characters. The background
+music is a public-domain classical piano work by Franz Liszt (Five Piano Pieces,
+S.192, No.3, Adagio); the recording is taken from Musopen's public-domain catalog
+(performer: Radek Materka), with the source page and usage notes retained on file.
+Demo voice recordings are synthesized (TTS) for this app. Source records for the
+demo assets are retained and available on request.
+
+DEMONSTRATION VIDEO
+A screen recording captured on a physical iPhone on the latest iOS is attached in
+the review attachments. It shows: launch -> free Editor-mode browsing of the demo
+person archive, chapter and photo -> Settings showing "Free (demo only)" -> paywall
+with the Starter and Full Version (Lifetime) products -> the sandbox App Store
+purchase sheet -> purchase success and the unlocked "Thank you" screen -> Reader mode
+(large-text, read-only) browsing of the archive.
+
+The third product, life.lifememory.echosoftime.upgrade_full, is the paid top-up
+from Starter to Full Version; it appears in the paywall only after the Starter
+product has been purchased.
+
+The app works fully offline; an internet connection is not required to review the
+core features.

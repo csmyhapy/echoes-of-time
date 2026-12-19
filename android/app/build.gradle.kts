@@ -10,13 +10,13 @@ plugins {
 
 android {
     namespace = "life.lifememory.echosoftime"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "life.lifememory.echosoftime"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 1
+        targetSdk = 36
+        versionCode = 2
         versionName = "1.0"
         resourceConfigurations += listOf("en", "zh-rCN", "es", "fr", "de", "it", "nl", "pt-rBR", "ja", "ko")
     }
@@ -107,7 +107,7 @@ dependencies {
     implementation("androidx.biometric:biometric:1.1.0")
     implementation("androidx.documentfile:documentfile:1.0.1")
 
-    implementation("com.android.billingclient:billing-ktx:7.1.1")
+    implementation("com.android.billingclient:billing-ktx:8.0.0")
 
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
 }
