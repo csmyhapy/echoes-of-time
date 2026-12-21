@@ -82,6 +82,7 @@
 "recorder.person.title" = "生涯のナレーション";
 "recorder.hint" = "録音中…赤いボタンをタップして停止します。";
 "recorder.permission.denied" = "マイクへのアクセスが必要です。設定で許可してください。";
+"recorder.open.settings" = "設定を開く";
 "photo.record" = "ナレーションを録音";
 "photo.rerecord" = "ナレーションを置き換え";
 "voice.record" = "録音";
@@ -198,6 +199,10 @@
 
 /* 写真の編集 */
 "node.action.add.photos" = "写真を追加";
+"photo.import.result" = "写真を追加";
+"photo.import.ok" = "%d 枚の写真を追加しました。";
+"photo.import.partial" = "%d 枚追加、%d 枚失敗しました。";
+"photo.import.failed" = "写真を追加できませんでした。もう一度お試しください。";
 "node.action.from.library" = "ライブラリから選ぶ";
 "node.action.sort" = "写真を並べ替え";
 "node.action.voice" = "ナレーションを録音";

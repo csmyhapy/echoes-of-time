@@ -82,6 +82,7 @@
 "recorder.person.title" = "Narración de vida";
 "recorder.hint" = "Grabando… toca el botón rojo para detener.";
 "recorder.permission.denied" = "Se necesita acceso al micrófono. Actívalo en Ajustes.";
+"recorder.open.settings" = "Abrir ajustes";
 "photo.record" = "Grabar narración";
 "photo.rerecord" = "Sustituir narración";
 "voice.record" = "Grabar";
@@ -198,6 +199,10 @@
 
 /* Edición de fotos */
 "node.action.add.photos" = "Añadir fotos";
+"photo.import.result" = "Importar fotos";
+"photo.import.ok" = "%d fotos añadidos.";
+"photo.import.partial" = "%d añadidos, %d fallidos.";
+"photo.import.failed" = "No se pudieron importar las fotos. Inténtalo de nuevo.";
 "node.action.from.library" = "Elegir de la galería";
 "node.action.sort" = "Ordenar fotos";
 "node.action.voice" = "Grabar narración";

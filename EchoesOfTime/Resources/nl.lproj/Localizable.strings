@@ -82,6 +82,7 @@
 "recorder.person.title" = "Levensvertelling";
 "recorder.hint" = "Opnemen… tik op de rode knop om te stoppen.";
 "recorder.permission.denied" = "Microfoontoegang is vereist. Schakel het in bij Instellingen.";
+"recorder.open.settings" = "Instellingen openen";
 "photo.record" = "Vertelling opnemen";
 "photo.rerecord" = "Vertelling vervangen";
 "voice.record" = "Opnemen";
@@ -198,6 +199,10 @@
 
 /* Foto bewerken */
 "node.action.add.photos" = "Foto's toevoegen";
+"photo.import.result" = "Foto's importeren";
+"photo.import.ok" = "%d foto's toegevoegd.";
+"photo.import.partial" = "%d toegevoegd, %d mislukt.";
+"photo.import.failed" = "Foto's kunnen niet worden geïmporteerd. Probeer het opnieuw.";
 "node.action.from.library" = "Kies uit de galerij";
 "node.action.sort" = "Foto's ordenen";
 "node.action.voice" = "Vertelling opnemen";

@@ -176,7 +176,7 @@ struct AddFromLibrarySheet: View {
                                 Color.clear
                                     .aspectRatio(1, contentMode: .fit)
                                     .overlay {
-                                        if let img = MediaStore.loadImage(fileName: photo.imageFileName, personID: personID) {
+                                        if let img = MediaStore.thumbnailImage(fileName: photo.imageFileName, personID: personID) {
                                             Image(uiImage: img)
                                                 .resizable()
                                                 .scaledToFill()
@@ -262,7 +262,7 @@ struct PhotoOrderSheet: View {
             List {
                 ForEach(ordered) { photo in
                     HStack(spacing: 12) {
-                        if let img = MediaStore.loadImage(
+                        if let img = MediaStore.thumbnailImage(
                             fileName: photo.imageFileName,
                             personID: personID
                         ) {

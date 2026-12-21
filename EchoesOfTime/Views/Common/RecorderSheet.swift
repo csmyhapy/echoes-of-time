@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import UIKit
 import AVFoundation
 
 struct RecorderSheet: View {
@@ -60,10 +61,22 @@ struct RecorderSheet: View {
                 }
 
                 if let err = recorder.errorMessage {
-                    Text(err)
-                        .font(.footnote)
-                        .foregroundStyle(.red)
-                        .multilineTextAlignment(.center)
+                    VStack(spacing: 10) {
+                        Text(err)
+                            .font(.footnote)
+                            .foregroundStyle(.red)
+                            .multilineTextAlignment(.center)
+                        if recorder.permissionDenied,
+                           let settingsURL = URL(string: UIApplication.openSettingsURLString) {
+                            Button {
+                                UIApplication.shared.open(settingsURL)
+                            } label: {
+                                Label("recorder.open.settings", systemImage: "gear")
+                            }
+                            .font(.footnote)
+                            .buttonStyle(.borderless)
+                        }
+                    }
                 }
 
                 Spacer()

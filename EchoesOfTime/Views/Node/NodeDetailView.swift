@@ -28,6 +28,8 @@ struct NodeDetailView: View {
     @State private var photoExpanded = false
     @State private var storyExpanded = false
     @State private var showingPaywall = false
+    @State private var showPhotoImportReport = false
+    @State private var photoImportReport: String?
 
     private var personID: UUID? { node.person?.id }
     private var photos: [Photo] {
@@ -188,6 +190,11 @@ struct NodeDetailView: View {
         .onChange(of: pickerItems) { _, items in
             guard !items.isEmpty else { return }
             Task { await addPhotos(items) }
+        }
+        .alert("photo.import.result", isPresented: $showPhotoImportReport) {
+            Button("common.save", role: .cancel) {}
+        } message: {
+            Text(photoImportReport ?? "")
         }
         .fullScreenCover(item: $selectedPhoto) { photo in
             if let pid = personID {
@@ -376,7 +383,7 @@ struct NodeDetailView: View {
             .aspectRatio(1, contentMode: .fit)
             .overlay {
                 if let pid = personID,
-                   let img = MediaStore.loadImage(fileName: photo.imageFileName, personID: pid) {
+                   let img = MediaStore.thumbnailImage(fileName: photo.imageFileName, personID: pid) {
                     Image(uiImage: img)
                         .resizable()
                         .scaledToFill()
@@ -460,10 +467,15 @@ struct NodeDetailView: View {
     private func addPhotos(_ items: [PhotosPickerItem]) async {
         guard let pid = personID else { return }
         var order = (photos.map(\.sortOrder).max() ?? -1) + 1
+        var success = 0
+        var fail = 0
         for item in items {
             guard let data = try? await item.loadTransferable(type: Data.self),
                   let img = UIImage(data: data),
-                  let name = MediaStore.saveImage(img, personID: pid) else { continue }
+                  let name = MediaStore.saveImage(img, personID: pid) else {
+                fail += 1
+                continue
+            }
             let photo = Photo(imageFileName: name)
             photo.sortOrder = order
             order += 1
@@ -471,9 +483,20 @@ struct NodeDetailView: View {
             photo.person = node.person
             photo.setTaggedNodes([node])
             context.insert(photo)
+            success += 1
         }
         try? context.save()
         pickerItems = []
+        await MainActor.run {
+            if success > 0, fail == 0 {
+                photoImportReport = String(format: String(localized: "photo.import.ok"), success)
+            } else if success > 0 {
+                photoImportReport = String(format: String(localized: "photo.import.partial"), success, fail)
+            } else {
+                photoImportReport = String(localized: "photo.import.failed")
+            }
+            showPhotoImportReport = true
+        }
     }
 
     private func delete(_ photo: Photo) {

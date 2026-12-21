@@ -82,6 +82,7 @@
 "recorder.person.title" = "Life Narration";
 "recorder.hint" = "Recording… tap the red button to stop.";
 "recorder.permission.denied" = "Microphone access is required. Please allow it in Settings.";
+"recorder.open.settings" = "Open Settings";
 "photo.record" = "Record narration";
 "photo.rerecord" = "Replace narration";
 "voice.record" = "Record";
@@ -197,6 +198,10 @@
 
 /* P-C 编辑 */
 "node.action.add.photos" = "Add photos";
+"photo.import.result" = "Import Photos";
+"photo.import.ok" = "Added %d photos.";
+"photo.import.partial" = "Added %d, failed %d.";
+"photo.import.failed" = "Couldn't import photos. Please try again.";
 "node.action.from.library" = "Choose from library";
 "node.action.sort" = "Reorder photos";
 "node.action.voice" = "Record narration";

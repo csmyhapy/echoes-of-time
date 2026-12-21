@@ -211,7 +211,7 @@ struct PhotoLibraryView: View {
             Color.clear
                 .aspectRatio(1, contentMode: .fit)
                 .overlay {
-                    if let image = MediaStore.loadImage(fileName: photo.imageFileName, personID: personID) {
+                    if let image = MediaStore.thumbnailImage(fileName: photo.imageFileName, personID: personID) {
                         Image(uiImage: image)
                             .resizable()
                             .scaledToFill()

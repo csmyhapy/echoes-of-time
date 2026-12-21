@@ -8,6 +8,7 @@
 
 import Foundation
 import UIKit
+import ImageIO
 
 enum MediaStore {
 
@@ -78,6 +79,26 @@ enum MediaStore {
         guard let fileName else { return nil }
         let path = url(fileName: fileName, personID: personID).path
         return UIImage(contentsOfFile: path)
+    }
+
+    /// 网格/列表用的下采样缩略图：按目标长边解码，避免深数据档案下全尺寸图片同时驻留内存。
+    /// 灯箱、封面与 PDF 导出仍使用全尺寸 `loadImage`。
+    static func thumbnailImage(fileName: String?, personID: UUID, maxLongSide: CGFloat = 400) -> UIImage? {
+        guard let fileName else { return nil }
+        let path = url(fileName: fileName, personID: personID).path
+        let url = URL(fileURLWithPath: path)
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        let maxPixel = maxLongSide * UIScreen.main.scale
+        let options: [CFString: Any] = [
+            kCGImageSourceShouldCache: false,
+            kCGImageSourceCreateThumbnailFromImageIfAbsent: true,
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxPixel,
+        ]
+        guard let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else {
+            return loadImage(fileName: fileName, personID: personID)
+        }
+        return UIImage(cgImage: cg)
     }
 
     static func deleteFile(fileName: String, personID: UUID) {

@@ -251,6 +251,9 @@ struct SettingsView: View {
                     if outcome.skippedPhotoAudio > 0 {
                         line += " · \(outcome.skippedPhotoAudio) photo voice missing"
                     }
+                    if outcome.mediaWriteFailed > 0 {
+                        line += " · \(outcome.mediaWriteFailed) file failed"
+                    }
                     line += " · \(outcome.messageCount) messages"
                     if outcome.sameNameExists {
                         line += " · name already exists"

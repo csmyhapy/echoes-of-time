@@ -485,7 +485,7 @@ struct CoverImage: View {
     var body: some View {
         Group {
             if let name = fileName,
-               let img = MediaStore.loadImage(fileName: name, personID: personID) {
+               let img = MediaStore.thumbnailImage(fileName: name, personID: personID) {
                 Image(uiImage: img).resizable().scaledToFill()
             } else {
                 ZStack {

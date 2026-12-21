@@ -93,3 +93,6 @@ AppStore审核补救_2.1信息不足.md
 
 # 其他 App 的独立嵌套仓库（VoxLog 隐私页，不并入本仓库）
 voxlog-privacy/
+
+# 走查报告 / 分析表格产物（本地中间件，不入库）
+*.xlsx

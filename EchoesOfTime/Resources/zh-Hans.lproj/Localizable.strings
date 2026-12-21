@@ -82,6 +82,7 @@
 "recorder.person.title" = "人生旁白";
 "recorder.hint" = "正在录音…点击红色按钮结束。";
 "recorder.permission.denied" = "需要麦克风权限，请在系统设置中允许。";
+"recorder.open.settings" = "打开设置";
 "photo.record" = "录制旁白";
 "photo.rerecord" = "重新录制";
 "voice.record" = "录制";
@@ -197,6 +198,10 @@
 
 /* P-C 编辑 */
 "node.action.add.photos" = "从相册添加照片";
+"photo.import.result" = "导入照片";
+"photo.import.ok" = "已添加 %d 张照片。";
+"photo.import.partial" = "成功 %d 张，失败 %d 张。";
+"photo.import.failed" = "未能导入照片，请重试。";
 "node.action.from.library" = "从照片库选择";
 "node.action.sort" = "整理照片顺序";
 "node.action.voice" = "录制旁白";

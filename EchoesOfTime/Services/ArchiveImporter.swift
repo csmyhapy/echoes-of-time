@@ -145,6 +145,8 @@ enum ArchiveImporter {
         let skippedCovers: Int
         /// 照片引用的语音文件缺失
         let skippedPhotoAudio: Int
+        /// 媒体文件写盘失败的数量
+        let mediaWriteFailed: Int
     }
 
     enum ImportError: LocalizedError {
@@ -182,12 +184,13 @@ enum ArchiveImporter {
                 nodeCount: 0, photoCount: 0, skippedPhotos: 0,
                 voiceCount: 0, skippedVoices: 0, messageCount: 0,
                 duplicateSkipped: true, sameNameExists: true,
-                skippedCovers: 0, skippedPhotoAudio: 0
+                skippedCovers: 0, skippedPhotoAudio: 0, mediaWriteFailed: 0
             )
         }
 
         var skippedCovers = 0
         var skippedPhotoAudio = 0
+        var mediaWriteFailed = 0
 
         let person = Person(
             name: dto.name.isEmpty ? "Untitled" : ArchiveText.inline(dto.name),
@@ -225,6 +228,7 @@ enum ArchiveImporter {
                 writtenMedia.insert(baseName)
                 writtenMedia.insert(diskName)
             } catch {
+                mediaWriteFailed += 1
                 continue
             }
         }
@@ -415,7 +419,15 @@ enum ArchiveImporter {
             message.parentID = parent.id
         }
 
-        try context.save()
+        do {
+            try context.save()
+        } catch {
+            // 回滚：保存失败时删除已落盘媒体与已插入的半档案，避免残留脏数据
+            MediaStore.deleteFolder(for: person.id)
+            context.delete(person)
+            try? context.save()
+            throw error
+        }
 
         return Outcome(
             personName: person.name,
@@ -428,7 +440,8 @@ enum ArchiveImporter {
             duplicateSkipped: false,
             sameNameExists: sameNameExists,
             skippedCovers: skippedCovers,
-            skippedPhotoAudio: skippedPhotoAudio
+            skippedPhotoAudio: skippedPhotoAudio,
+            mediaWriteFailed: mediaWriteFailed
         )
     }
 }

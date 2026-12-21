@@ -619,7 +619,7 @@ struct NodeCard: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
                 Group {
-                    if let img = MediaStore.loadImage(fileName: node.resolvedCoverFileName, personID: personID) {
+                    if let img = MediaStore.thumbnailImage(fileName: node.resolvedCoverFileName, personID: personID) {
                         Image(uiImage: img).resizable().scaledToFill()
                     } else {
                         ZStack {

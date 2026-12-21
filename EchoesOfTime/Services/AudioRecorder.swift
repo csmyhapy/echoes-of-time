@@ -29,6 +29,8 @@ final class AudioRecorder {
     var isRecording = false
     var startDate: Date?
     var errorMessage: String?
+    /// 录音权限被系统拒绝（区别于录音器启动失败），界面据此提供“打开设置”入口
+    var permissionDenied = false
 
     /// 本次录音产物
     private(set) var lastFileName: String?
@@ -63,8 +65,10 @@ final class AudioRecorder {
         guard !isRecording else { return true }
         guard await requestPermission() else {
             errorMessage = String(localized: "recorder.permission.denied")
+            permissionDenied = true
             return false
         }
+        permissionDenied = false
         do {
             let session = AVAudioSession.sharedInstance()
             try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
@@ -105,6 +109,7 @@ final class AudioRecorder {
             startDate = nil
             currentPersonID = nil
             errorMessage = error.localizedDescription
+            permissionDenied = false
             return false
         }
     }
