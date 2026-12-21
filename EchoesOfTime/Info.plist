@@ -69,8 +69,6 @@
 	<string>Echoes of Time saves edited photos to your library. Nothing is uploaded anywhere.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Echoes of Time needs microphone access so you can record voice memories and narrate photos. Recordings stay on this device only.</string>
-	<key>NSCameraUsageDescription</key>
-	<string>Echoes of Time uses the camera so you can capture old photographs or new moments. Images stay on this device only.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Echoes of Time can use Face ID to keep your personal memory archives private.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

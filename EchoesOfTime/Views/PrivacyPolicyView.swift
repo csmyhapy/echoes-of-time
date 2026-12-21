@@ -81,7 +81,7 @@ struct PrivacyPolicyView: View {
          "If you have iCloud Backup or a computer backup enabled for this device, iOS may include the app's data in that backup. Those backups are handled by Apple under Apple's terms — we never receive a copy."),
 
         ("Permissions we ask for",
-         "Photos: to pick images from your library. Camera: only when you choose to take a photo in the app. Microphone: only while you record a voice note. Face ID / Touch ID: only to unlock the app when you enable the privacy lock. All of this happens on the device; nothing is sent anywhere."),
+         "Photos: to pick images from your library. Microphone: only while you record a voice note. Face ID / Touch ID: only to unlock the app when you enable the privacy lock. All of this happens on the device; nothing is sent anywhere."),
 
         ("Sharing and export",
          "Exporting a PDF or an archive package is always started by you. When you use the share sheet, the exported file leaves the app and is handled by the destination you choose (Files, Mail, AirDrop, etc)."),
@@ -113,7 +113,7 @@ struct PrivacyPolicyView: View {
          "如果你为这台设备开启了 iCloud 备份或电脑备份，iOS 可能会把 App 的数据一并包含在备份中。这类备份由 Apple 按其条款处理，我们不会收到副本。"),
 
         ("我们申请的权限",
-         "相册：用于从图库中选择照片。相机：仅在你选择在 App 内拍照时使用。麦克风：仅在你录制语音旁白时使用。面容 ID / 触控 ID：仅在你开启隐私锁时用于解锁。以上处理全部在设备本地完成，不会发往任何地方。"),
+         "相册：用于从图库中选择照片。麦克风：仅在你录制语音旁白时使用。面容 ID / 触控 ID：仅在你开启隐私锁时用于解锁。以上处理全部在设备本地完成，不会发往任何地方。"),
 
         ("分享与导出",
          "导出 PDF 或档案包始终由你主动发起。使用系统分享面板时，导出文件会离开 App，交由你选择的目标（文件、邮件、隔空投送等）处理。"),
