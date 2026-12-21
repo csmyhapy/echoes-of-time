@@ -294,3 +294,9 @@
 "paywall.restore" = "購入を復元";
 "paywall.unavailable" = "商品はまだストアに設定されていません。後でもう一度お試しください。";
 "paywall.error" = "購入が完了しませんでした";
+"recorder.start.failed" = "録音を開始できませんでした。もう一度お試しください。";
+"lock.unavailable" = "このデバイスにFace IDまたはパスコードが設定されていません。";
+"lock.failed" = "ロックを解除できませんでした。もう一度お試しください。";
+"restore.restored" = "購入を復元しました。";
+"restore.noEntitlement" = "このApple IDに過去の購入が見つかりません。";
+"restore.failed" = "購入を復元できませんでした。後でもう一度お試しください。";

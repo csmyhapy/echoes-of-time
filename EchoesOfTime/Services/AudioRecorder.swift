@@ -10,6 +10,17 @@ import Foundation
 import AVFoundation
 import Observation
 
+enum RecorderError: LocalizedError {
+    case startFailed
+
+    var errorDescription: String? {
+        switch self {
+        case .startFailed:
+            return String(localized: "recorder.start.failed")
+        }
+    }
+}
+
 @Observable
 final class AudioRecorder {
 
@@ -22,6 +33,9 @@ final class AudioRecorder {
     /// 本次录音产物
     private(set) var lastFileName: String?
     private(set) var lastDuration: Double = 0
+
+    /// 当前录音所属档案（用于取消 / 丢弃时定位文件）
+    private var currentPersonID: UUID?
 
     /// 已录时长（秒），供界面计时显示
     var elapsed: TimeInterval {
@@ -40,6 +54,9 @@ final class AudioRecorder {
     }
 
     // MARK: - 录制
+
+    /// 有效录音的最短时长（秒），短于该值视为误触，自动丢弃，不留空文件
+    private let minValidDuration: TimeInterval = 0.5
 
     @discardableResult
     func start(personID: UUID) async -> Bool {
@@ -63,10 +80,15 @@ final class AudioRecorder {
             ]
 
             let r = try AVAudioRecorder(url: url, settings: settings)
-            r.prepareToRecord()
-            r.record()
+            guard r.prepareToRecord(), r.record() else {
+                // 录音器未能启动：回退会话并清掉可能已建的空文件
+                try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+                MediaStore.deleteFile(fileName: fileName, personID: personID)
+                throw RecorderError.startFailed
+            }
 
             recorder = r
+            currentPersonID = personID
             lastFileName = fileName
             lastDuration = 0
             startDate = Date()
@@ -74,6 +96,14 @@ final class AudioRecorder {
             errorMessage = nil
             return true
         } catch {
+            // 失败时回退音频会话，避免占用麦克风；清掉上一次残留产物
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            recorder = nil
+            isRecording = false
+            lastFileName = nil
+            lastDuration = 0
+            startDate = nil
+            currentPersonID = nil
             errorMessage = error.localizedDescription
             return false
         }
@@ -81,11 +111,28 @@ final class AudioRecorder {
 
     func stop() {
         guard let r = recorder else { return }
-        lastDuration = r.currentTime
+        let duration = r.currentTime
         r.stop()
         recorder = nil
         isRecording = false
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+
+        // 过短或空录音：删除产物并清空，避免在沙盒留下无效 m4a
+        if duration < minValidDuration {
+            discardLast()
+        } else {
+            lastDuration = duration
+        }
+    }
+
+    /// 删除当前已录文件并清空状态（不停止录音时先 stop）
+    func discardLast() {
+        if let name = lastFileName, let pid = currentPersonID {
+            MediaStore.deleteFile(fileName: name, personID: pid)
+        }
+        lastFileName = nil
+        lastDuration = 0
+        startDate = nil
     }
 
     /// 取消并删除已录文件
@@ -97,5 +144,6 @@ final class AudioRecorder {
         lastFileName = nil
         lastDuration = 0
         startDate = nil
+        currentPersonID = nil
     }
 }

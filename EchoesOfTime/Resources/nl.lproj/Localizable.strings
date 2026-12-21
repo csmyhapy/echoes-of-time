@@ -294,3 +294,9 @@
 "paywall.restore" = "Aankopen herstellen";
 "paywall.unavailable" = "De producten zijn nog niet ingesteld in de winkel. Probeer het later opnieuw.";
 "paywall.error" = "Aankoop niet voltooid";
+"recorder.start.failed" = "Opname kon niet starten. Probeer het opnieuw.";
+"lock.unavailable" = "Er is geen Face ID of toegangscode ingesteld op dit apparaat.";
+"lock.failed" = "Ontgrendelen mislukt. Probeer het opnieuw.";
+"restore.restored" = "Aankopen succesvol hersteld.";
+"restore.noEntitlement" = "Geen eerdere aankoop gevonden voor deze Apple ID.";
+"restore.failed" = "Aankopen herstellen mislukt. Probeer later opnieuw.";

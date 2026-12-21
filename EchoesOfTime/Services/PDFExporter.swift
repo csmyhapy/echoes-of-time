@@ -765,35 +765,33 @@ private enum AlbumBookRenderer {
             if case .divider(let n) = p { dividerPage[n.id] = idx + 1 }
         }
 
-        var images: [UIImage] = []
-        for (i, p) in pages.enumerated() {
-            let pageNo = i + 1
-            switch p {
-            case .cover:
-                images.append(shot(PageFrame(page: nil) { CoverView(person: person) }))
-            case .toc:
-                images.append(shot(PageFrame(page: nil) { TableOfContentsView(nodes: nodes, dividerPage: dividerPage) }))
-            case .lifeStory(let paras, let sig):
-                images.append(shot(PageFrame(page: pageNo) { StoryPageView(eyebrow: "LIFE STORY", title: "人生故事", paragraphs: paras, signature: sig) }))
-            case .divider(let node):
-                images.append(shot(PageFrame(page: pageNo) { DividerView(node: node) }))
-            case .chapterStory(let node, let paras, let sig):
-                images.append(shot(PageFrame(page: pageNo) { StoryPageView(eyebrow: node.yearRange, title: node.name, paragraphs: paras, signature: sig) }))
-            case .photo(let node, let photo):
-                images.append(shot(PageFrame(page: pageNo) { PhotoBlockView(node: node, photo: photo, person: person) }))
-            case .photoGrid(_, let group):
-                images.append(shot(PageFrame(page: pageNo) { PhotoGridView(photos: group, person: person) }))
-            case .closing:
-                images.append(shot(PageFrame(page: nil) { ClosingView(person: person) }))
-            }
-        }
-
+        // 逐页渲染并直接写入 PDF 上下文：不同时缓存全部页面位图，降低大档案的内存峰值
         let renderer = UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: AlbumLayout.w, height: AlbumLayout.h))
         let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("\(PDFExporter.safeFileName(person.name)).pdf")
         do {
             let data = renderer.pdfData { ctx in
-                for img in images {
+                for (i, p) in pages.enumerated() {
+                    let pageNo = i + 1
+                    let img: UIImage
+                    switch p {
+                    case .cover:
+                        img = shot(PageFrame(page: nil) { CoverView(person: person) })
+                    case .toc:
+                        img = shot(PageFrame(page: nil) { TableOfContentsView(nodes: nodes, dividerPage: dividerPage) })
+                    case .lifeStory(let paras, let sig):
+                        img = shot(PageFrame(page: pageNo) { StoryPageView(eyebrow: "LIFE STORY", title: "人生故事", paragraphs: paras, signature: sig) })
+                    case .divider(let node):
+                        img = shot(PageFrame(page: pageNo) { DividerView(node: node) })
+                    case .chapterStory(let node, let paras, let sig):
+                        img = shot(PageFrame(page: pageNo) { StoryPageView(eyebrow: node.yearRange, title: node.name, paragraphs: paras, signature: sig) })
+                    case .photo(let node, let photo):
+                        img = shot(PageFrame(page: pageNo) { PhotoBlockView(node: node, photo: photo, person: person) })
+                    case .photoGrid(_, let group):
+                        img = shot(PageFrame(page: pageNo) { PhotoGridView(photos: group, person: person) })
+                    case .closing:
+                        img = shot(PageFrame(page: nil) { ClosingView(person: person) })
+                    }
                     ctx.beginPage()
                     // JPEG 压缩每页位图，控制整体体积
                     let compressed = img.jpegData(compressionQuality: 0.8)

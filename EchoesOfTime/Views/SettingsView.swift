@@ -25,6 +25,8 @@ struct SettingsView: View {
     @State private var isImporting = false
     @State private var pm = PurchaseManager.shared
     @State private var showingPaywall = false
+    @State private var restoreMessage: String?
+    @State private var showRestoreAlert = false
 
     var body: some View {
         @Bindable var state = appState
@@ -87,7 +89,11 @@ struct SettingsView: View {
                 }
 
                 Button {
-                    Task { await pm.restore() }
+                    Task {
+                        await pm.restore()
+                        restoreMessage = pm.restoreState.message
+                        showRestoreAlert = true
+                    }
                 } label: {
                     Label("settings.premium.restore", systemImage: "arrow.clockwise")
                 }
@@ -196,6 +202,11 @@ struct SettingsView: View {
             Button("common.save", role: .cancel) {}
         } message: {
             Text(importReport ?? "")
+        }
+        .alert("settings.premium.restore", isPresented: $showRestoreAlert) {
+            Button("common.save", role: .cancel) {}
+        } message: {
+            Text(restoreMessage ?? "")
         }
         .sheet(isPresented: $showingPaywall) {
             PaywallView()

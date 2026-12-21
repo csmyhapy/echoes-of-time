@@ -208,6 +208,8 @@ enum ArchiveImporter {
             guard !rel.isEmpty else { continue }
             let baseName = (rel as NSString).lastPathComponent
             guard !baseName.isEmpty, !baseName.contains("/") else { continue }
+            // 跳过空条目（0 字节），避免无效文件落盘
+            guard !entry.data.isEmpty else { continue }
             var diskName = baseName
             if takenDiskNames.contains(diskName) {
                 let stem = (baseName as NSString).deletingPathExtension
@@ -219,7 +221,9 @@ enum ArchiveImporter {
             do {
                 try entry.data.write(to: folder.appendingPathComponent(diskName), options: .atomic)
                 takenDiskNames.insert(diskName)
+                // 同时记录引用名与实际磁盘名：重名改名后，按任一名字都能命中
                 writtenMedia.insert(baseName)
+                writtenMedia.insert(diskName)
             } catch {
                 continue
             }

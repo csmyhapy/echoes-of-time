@@ -53,6 +53,28 @@ enum EntitlementLimit {
     static let basicMaxMessages = 3
 }
 
+// MARK: - 恢复购买状态
+
+enum RestoreState: Equatable {
+    case idle
+    case restoring
+    /// 恢复后已识别到有效权益
+    case restored
+    /// 该 Apple ID 名下没有可恢复的购买
+    case noEntitlement
+    /// 同步 / 校验出错
+    case failed
+
+    var message: String {
+        switch self {
+        case .idle, .restoring: return ""
+        case .restored: return String(localized: "restore.restored")
+        case .noEntitlement: return String(localized: "restore.noEntitlement")
+        case .failed: return String(localized: "restore.failed")
+        }
+    }
+}
+
 // MARK: - 内购管理
 
 @Observable
@@ -65,6 +87,8 @@ final class PurchaseManager {
     /// 从 App Store 拉取到的商品（未配置时为空，不影响使用）
     private(set) var products: [Product] = []
     private(set) var isLoading = false
+    /// 恢复购买结果状态（供界面提示）
+    private(set) var restoreState: RestoreState = .idle
 
     /// 本机已生效的商品 ID（由 Apple 当前权益计算）
     private var purchasedIDs: Set<String> = []
@@ -139,10 +163,16 @@ final class PurchaseManager {
         }
     }
 
-    /// 恢复购买（向 Apple 校验该 Apple ID 的历史购买）
+    /// 恢复购买（向 Apple 校验该 Apple ID 的历史购买），结果写入 restoreState
     func restore() async {
-        try? await AppStore.sync()
-        await refreshPurchased()
+        restoreState = .restoring
+        do {
+            try await AppStore.sync()
+            await refreshPurchased()
+            restoreState = tier == .unpaid ? .noEntitlement : .restored
+        } catch {
+            restoreState = .failed
+        }
     }
 
     private func finish(transaction: Transaction) async {

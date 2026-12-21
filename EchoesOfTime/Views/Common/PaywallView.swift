@@ -210,7 +210,10 @@ struct PaywallView: View {
         HStack {
             Spacer()
             Button("paywall.restore") {
-                Task { await pm.restore() }
+                Task {
+                    await pm.restore()
+                    message = pm.restoreState.message
+                }
             }
             .font(.subheadline)
             Spacer()

@@ -35,7 +35,8 @@ enum ArchiveExporter {
                     }
                     continue
                 }
-                guard let data = try? Data(contentsOf: dir) else { continue }
+                guard FileManager.default.fileExists(atPath: dir.path) else { continue }
+                guard let data = try? Data(contentsOf: dir), !data.isEmpty else { continue }
                 let rel = dir.path.replacingOccurrences(of: folder.path + "/", with: "")
                 entries.append(("media/" + rel, data))
             }

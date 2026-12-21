@@ -17,6 +17,8 @@ struct RecorderSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var recorder = AudioRecorder()
+    /// 本次录音是否已通过保存按钮落盘；未保存退出时清理残留文件
+    @State private var saved = false
 
     var body: some View {
         NavigationStack {
@@ -81,6 +83,7 @@ struct RecorderSheet: View {
                         if recorder.isRecording { recorder.stop() }
                         if let name = recorder.lastFileName, recorder.lastDuration > 0 {
                             onSave(name, Int(recorder.lastDuration))
+                            saved = true
                         }
                         dismiss()
                     }
@@ -89,7 +92,9 @@ struct RecorderSheet: View {
             }
         }
         .onDisappear {
+            // 未保存就退出：停止并删除本次录音，避免在沙盒残留半截 m4a
             if recorder.isRecording { recorder.stop() }
+            if !saved { recorder.cancel(personID: personID) }
         }
     }
 

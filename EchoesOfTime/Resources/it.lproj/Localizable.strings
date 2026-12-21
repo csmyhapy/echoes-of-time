@@ -294,3 +294,9 @@
 "paywall.restore" = "Ripristina acquisti";
 "paywall.unavailable" = "I prodotti non sono ancora configurati nello store. Riprova più tardi.";
 "paywall.error" = "Acquisto non completato";
+"recorder.start.failed" = "Impossibile avviare la registrazione. Riprova.";
+"lock.unavailable" = "Nessun Face ID o codice impostato su questo dispositivo.";
+"lock.failed" = "Sblocco non riuscito. Riprova.";
+"restore.restored" = "Acquisti ripristinati con successo.";
+"restore.noEntitlement" = "Nessun acquisto trovato per questo Apple ID.";
+"restore.failed" = "Ripristino acquisti non riuscito. Riprova più tardi.";

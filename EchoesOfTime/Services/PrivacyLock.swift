@@ -58,9 +58,23 @@ final class PrivacyLock {
                     self.isLocked = false
                     self.errorMessage = nil
                     self.lastUnlockAt = Date()
+                    return
+                }
+                // 失败 / 取消：按错误类型区分，避免把系统英文错误直接抛给用户
+                self.isLocked = true
+                if let laError = error as? LAError {
+                    switch laError.code {
+                    case .userCancel, .appCancel, .systemCancel:
+                        // 用户主动取消：不提示错误，保留解锁按钮供重试
+                        self.errorMessage = nil
+                    case .biometryNotAvailable, .biometryNotEnrolled, .passcodeNotSet:
+                        self.errorMessage = String(localized: "lock.unavailable")
+                    default:
+                        // 识别失败 / 锁定等：给出可重试的本地化提示
+                        self.errorMessage = String(localized: "lock.failed")
+                    }
                 } else {
-                    self.isLocked = true
-                    self.errorMessage = error?.localizedDescription
+                    self.errorMessage = String(localized: "lock.failed")
                 }
             }
         }

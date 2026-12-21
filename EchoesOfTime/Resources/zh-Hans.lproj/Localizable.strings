@@ -293,3 +293,9 @@
 "paywall.restore" = "恢复购买";
 "paywall.unavailable" = "商品尚未在商店配置，稍后再试。";
 "paywall.error" = "购买未完成";
+"recorder.start.failed" = "录音未能启动，请重试。";
+"lock.unavailable" = "本设备未设置面容或密码。";
+"lock.failed" = "解锁失败，请重试。";
+"restore.restored" = "已成功恢复购买。";
+"restore.noEntitlement" = "该 Apple ID 名下没有可恢复的购买。";
+"restore.failed" = "恢复购买失败，请稍后重试。";

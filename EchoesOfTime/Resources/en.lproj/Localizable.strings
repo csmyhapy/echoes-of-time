@@ -293,3 +293,9 @@
 "paywall.restore" = "Restore Purchases";
 "paywall.unavailable" = "Products aren't configured in the store yet. Please try later.";
 "paywall.error" = "Purchase not completed";
+"recorder.start.failed" = "Couldn't start recording. Please try again.";
+"lock.unavailable" = "No Face ID or passcode is set on this device.";
+"lock.failed" = "Couldn't unlock. Please try again.";
+"restore.restored" = "Purchases restored successfully.";
+"restore.noEntitlement" = "No previous purchase found for this Apple ID.";
+"restore.failed" = "Couldn't restore purchases. Please try again later.";
