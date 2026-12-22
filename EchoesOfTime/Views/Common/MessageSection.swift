@@ -191,11 +191,6 @@ struct AIWriteHelper: View {
     @State private var copied = false
     @Environment(AppState.self) private var appState
 
-    /// 中文环境（简/繁）展示中文提示词，其余语言展示英文提示词
-    private var isChinese: Bool {
-        appState.language == .zhHans || appState.language == .zhTW || appState.language == .zhHK
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label("ai.helper.title", systemImage: "sparkles")
@@ -236,9 +231,15 @@ struct AIWriteHelper: View {
         }
     }
 
-    private var prompt: String { isChinese ? zhPrompt : enPrompt }
+    private var prompt: String {
+        switch appState.language {
+        case .zhHans: return zhHansPrompt
+        case .zhTW, .zhHK: return zhHantPrompt
+        default: return enPrompt
+        }
+    }
 
-    private var zhPrompt: String {
+    private var zhHansPrompt: String {
         switch kind {
         case .summary: return ""
         case .lifeStory:
@@ -258,6 +259,30 @@ struct AIWriteHelper: View {
             请围绕这张照片，根据我给的零散信息写一段简短生动的说明，交代时间、地点、人物和当时的情境与感受，不虚构。
 
             我的素材：（在这里写这张照片拍于何时何地、有谁、发生了什么）
+            """
+        }
+    }
+
+    private var zhHantPrompt: String {
+        switch kind {
+        case .summary: return ""
+        case .lifeStory:
+            return """
+            請幫我把下面零散的人生經歷整理成一篇平實、溫暖的回憶錄，按時間順序組織，保留真實細節和我說話的口吻，不要編造我沒提到的內容，篇幅適中。
+
+            我的素材：（在這裡貼上你想到的人和事、時間、地點、感受，幾句短話即可）
+            """
+        case .chapterStory:
+            return """
+            請幫我把這一段時期的零散回憶整理成一個章節，按時間和事件順序寫得通順自然，保留具體細節、人物和當時的感受，不要加油添醋，文字樸實有溫度。
+
+            我的素材：（在這裡貼上這一階段記得的幾件事，幾句話即可）
+            """
+        case .photoStory:
+            return """
+            請圍繞這張照片，根據我給的零散資訊寫一段簡短生動的說明，交代時間、地點、人物和當時的情境與感受，不虛構。
+
+            我的素材：（在這裡寫這張照片拍於何時何地、有誰、發生了什麼）
             """
         }
     }

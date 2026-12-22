@@ -19,7 +19,7 @@ from pathlib import Path
 PROJ = Path(__file__).resolve().parents[2] / "EchoesOfTime.xcodeproj" / "project.pbxproj"
 
 BASES = [
-    # 台湾
+    # 台湾（TTSMaker 1606 淑芬，臺灣通用女聲）
     "demo_tw_person", "demo_tw_node_childhood", "demo_tw_node_wedding",
     "demo_tw_node_factory", "demo_tw_node_later", "demo_tw_photo_c1",
     "demo_tw_photo_w2", "demo_tw_photo_worker", "demo_tw_photo_later",

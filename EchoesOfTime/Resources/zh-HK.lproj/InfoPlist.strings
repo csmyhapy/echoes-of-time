@@ -1,0 +1,7 @@
+/* 本地化桌面显示名与权限描述（港澳繁体） */
+"CFBundleDisplayName" = "歲月回聲";
+
+"NSPhotoLibraryUsageDescription" = "歲月回聲需要存取您的照片相簿，以便把家人的照片加入親人的故事。照片只儲存在這部裝置上。";
+"NSPhotoLibraryAddUsageDescription" = "歲月回聲會把編輯後的照片儲存到您的相簿，不會上傳到任何地方。";
+"NSMicrophoneUsageDescription" = "歲月回聲需要麥克風權限，以便錄下聲音回憶並為照片旁白。錄音只儲存在這部裝置上。";
+"NSFaceIDUsageDescription" = "歲月回聲可使用 Face ID，保護您個人回憶檔案的私隱。";

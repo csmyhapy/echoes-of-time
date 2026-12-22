@@ -1,40 +1,4 @@
 {
-  "demo_tw_person": {
-    "voice": "zh-TW",
-    "duration": 23
-  },
-  "demo_tw_node_childhood": {
-    "voice": "zh-TW",
-    "duration": 17
-  },
-  "demo_tw_node_wedding": {
-    "voice": "zh-TW",
-    "duration": 15
-  },
-  "demo_tw_node_factory": {
-    "voice": "zh-TW",
-    "duration": 16
-  },
-  "demo_tw_node_later": {
-    "voice": "zh-TW",
-    "duration": 13
-  },
-  "demo_tw_photo_c1": {
-    "voice": "zh-TW",
-    "duration": 5
-  },
-  "demo_tw_photo_w2": {
-    "voice": "zh-TW",
-    "duration": 5
-  },
-  "demo_tw_photo_worker": {
-    "voice": "zh-TW",
-    "duration": 5
-  },
-  "demo_tw_photo_later": {
-    "voice": "zh-TW",
-    "duration": 4
-  },
   "demo_hk_person": {
     "voice": "zh-HK",
     "duration": 24
@@ -70,5 +34,41 @@
   "demo_hk_photo_later": {
     "voice": "zh-HK",
     "duration": 4
+  },
+  "demo_tw_person": {
+    "voice": "zh-TW",
+    "duration": 31
+  },
+  "demo_tw_node_childhood": {
+    "voice": "zh-TW",
+    "duration": 21
+  },
+  "demo_tw_node_wedding": {
+    "voice": "zh-TW",
+    "duration": 21
+  },
+  "demo_tw_node_factory": {
+    "voice": "zh-TW",
+    "duration": 21
+  },
+  "demo_tw_node_later": {
+    "voice": "zh-TW",
+    "duration": 18
+  },
+  "demo_tw_photo_c1": {
+    "voice": "zh-TW",
+    "duration": 7
+  },
+  "demo_tw_photo_w2": {
+    "voice": "zh-TW",
+    "duration": 6
+  },
+  "demo_tw_photo_worker": {
+    "voice": "zh-TW",
+    "duration": 6
+  },
+  "demo_tw_photo_later": {
+    "voice": "zh-TW",
+    "duration": 5
   }
 }

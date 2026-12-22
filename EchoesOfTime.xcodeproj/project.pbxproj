@@ -65,6 +65,8 @@
 		9C56C81D5A9C326585AE9FDE /* demo_zh_c2.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 72FCD8A290DE1202390BDCF8 /* demo_zh_c2.jpg */; };
 		9EE1945A4F0ED5EF3F6771B4 /* demo_zh_w1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 17EBAA8F91401722831EE7A2 /* demo_zh_w1.jpg */; };
 		A0B1C2D3E4F5061728394A01 /* zh-Hans.lproj/InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = B0C1D2E3F405162738495A02 /* zh-Hans.lproj/InfoPlist.strings */; };
+		TWA1B2C3D4E5061728394A01 /* zh-TW.lproj/InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = TWB1C2D3E4F5162738495A02 /* zh-TW.lproj/InfoPlist.strings */; };
+		HKA1B2C3D4E5061728394A01 /* zh-HK.lproj/InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = HKB1C2D3E4F5162738495A02 /* zh-HK.lproj/InfoPlist.strings */; };
 		A1B2C3D4E5F60718293A4B5C /* ArchiveImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5061728394A5B6C /* ArchiveImporter.swift */; };
 		A239FAFFB765AD09806F9A91 /* demo_photo_later.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BFA53C2BF6349F5E27BDB3A6 /* demo_photo_later.m4a */; };
 		A3B4C5D6E7F8091A2B3C4D5E /* ArchiveParagraphView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4C5D6E7F8091A2B3C4D5E6F /* ArchiveParagraphView.swift */; };
@@ -97,15 +99,6 @@
 		F8EDBC1F406A6F4021F9FAC2 /* demo_en_photo_portrait.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6A01D00D678B13637DF93429 /* demo_en_photo_portrait.m4a */; };
 		FA11CE01A2B3C4D5E6F70001 /* FaqView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA11CE02A2B3C4D5E6F70002 /* FaqView.swift */; };
 		FA11CE11A2B3C4D5E6F70001 /* ReadableWidth.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA11CE12A2B3C4D5E6F70002 /* ReadableWidth.swift */; };
-		5B14B53F77739418B87460A0 /* demo_tw_person.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 770B1BD92E91BAF11384C493 /* demo_tw_person.m4a */; };
-		B6E998B7EE96423DBBBF0266 /* demo_tw_node_childhood.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5F522F4C9CE9A1C4C3E2F45A /* demo_tw_node_childhood.m4a */; };
-		F5816A9635D009C8B668A709 /* demo_tw_node_wedding.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 866AE7C318ADAD782AF800A9 /* demo_tw_node_wedding.m4a */; };
-		EDFDBB0C94EB8EB63F201CF2 /* demo_tw_node_factory.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 005FBB6F8DFDFC39910FB7C1 /* demo_tw_node_factory.m4a */; };
-		35037C62BAF02E8867EB19CF /* demo_tw_node_later.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4A08B8C1CBD4BF0B862E3540 /* demo_tw_node_later.m4a */; };
-		23683D73C72DBED00D7F63BE /* demo_tw_photo_c1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 009C5448D05C9BA4144F95F0 /* demo_tw_photo_c1.m4a */; };
-		0EE149CEC9AB2AF624E56346 /* demo_tw_photo_w2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B29D49C52465D8858D5AA58A /* demo_tw_photo_w2.m4a */; };
-		682C8BC78607D0EFE60544B5 /* demo_tw_photo_worker.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BECBD72952B0AE0873EEFE0B /* demo_tw_photo_worker.m4a */; };
-		611F7A6C9CE6924C8E5F35A8 /* demo_tw_photo_later.m4a in Resources */ = {isa = PBXBuildFile; fileRef = DDB834C7BA5E6DB58ABB64AA /* demo_tw_photo_later.m4a */; };
 		A3990FF303A79725D4EA7C15 /* demo_hk_person.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 60A4E76FA3CEC3352ED67C22 /* demo_hk_person.m4a */; };
 		2B12269CAC0B6939590DE1D9 /* demo_hk_node_childhood.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 98DECAD4282B47596B060B39 /* demo_hk_node_childhood.m4a */; };
 		8E379FAF13A24322FEB00FB4 /* demo_hk_node_wedding.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FF10C93CCA425319DD062CD0 /* demo_hk_node_wedding.m4a */; };
@@ -115,6 +108,15 @@
 		CA243C152C1391342F96C168 /* demo_hk_photo_w2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 38970A1DAD95A5EF03F03C1A /* demo_hk_photo_w2.m4a */; };
 		4D51049B2919728D133AAB2B /* demo_hk_photo_worker.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3F4A8D8F899A89D2C5440EDB /* demo_hk_photo_worker.m4a */; };
 		3B72C5FE3EC5BE8C73886AFD /* demo_hk_photo_later.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3B3DE5131C88757870F8B530 /* demo_hk_photo_later.m4a */; };
+			A67B31865EA75C1CE74ECA7A /* demo_tw_person.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 04EE16452120D057B87275EC /* demo_tw_person.m4a */; };
+		E45CE8FA9660FF8D93DB0462 /* demo_tw_node_childhood.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CA7013C33F51762A5A95D1DA /* demo_tw_node_childhood.m4a */; };
+		93F0570163C0589D6CAD249F /* demo_tw_node_wedding.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 760B046364C7C9F37C8146EB /* demo_tw_node_wedding.m4a */; };
+		2AD43E5066A5271521D5297D /* demo_tw_node_factory.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A027E7CF908C35FFE41F6073 /* demo_tw_node_factory.m4a */; };
+		379F6AE935BE3E8ABD8CF639 /* demo_tw_node_later.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8037363D14B2DE85397995D5 /* demo_tw_node_later.m4a */; };
+		72BD3C0FFED748DA82817B09 /* demo_tw_photo_c1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9A82061F8A926B4DD3D7979F /* demo_tw_photo_c1.m4a */; };
+		49621EF217A5CFF4424ABFC2 /* demo_tw_photo_w2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 310D7977EF8CD4D5341A0C3B /* demo_tw_photo_w2.m4a */; };
+		0165B79B25B69FE285177D0A /* demo_tw_photo_worker.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7B0217DBA35AB10C5F8EB028 /* demo_tw_photo_worker.m4a */; };
+		EA6DAF5F36CC0A08A8F32EB2 /* demo_tw_photo_later.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E4710BAFB77F51E3C0790DAD /* demo_tw_photo_later.m4a */; };
 	/* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -183,6 +185,8 @@
 		AA58680E2D3D5BB8DEE29883 /* demo_en_teacher.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo_en_teacher.jpg; sourceTree = "<group>"; };
 		AFB603B4903106CDA1BFE656 /* bgm_demo.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = bgm_demo.m4a; sourceTree = "<group>"; };
 		B0C1D2E3F405162738495A02 /* zh-Hans.lproj/InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		TWB1C2D3E4F5162738495A02 /* zh-TW.lproj/InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = "zh-TW.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		HKB1C2D3E4F5162738495A02 /* zh-HK.lproj/InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = "zh-HK.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		B1C2D3E4F5061728394A5B6C /* ArchiveImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveImporter.swift; sourceTree = "<group>"; };
 		B256239F533821F9C6094194 /* BGMManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BGMManager.swift; sourceTree = "<group>"; };
 		B4C5D6E7F8091A2B3C4D5E6F /* ArchiveParagraphView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveParagraphView.swift; sourceTree = "<group>"; };
@@ -221,15 +225,6 @@
 		FAECC1140490B0D87994B727 /* NodeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeDetailView.swift; sourceTree = "<group>"; };
 		FB7174D0EB255FB9A8F6E294 /* DemoData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoData.swift; sourceTree = "<group>"; };
 		FBE1F6F7198094824EE50BFF /* zh-TW */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-TW"; path = "zh-TW.lproj/Localizable.strings"; sourceTree = "<group>"; };
-		770B1BD92E91BAF11384C493 /* demo_tw_person.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_person.m4a; sourceTree = "<group>"; };
-		5F522F4C9CE9A1C4C3E2F45A /* demo_tw_node_childhood.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_node_childhood.m4a; sourceTree = "<group>"; };
-		866AE7C318ADAD782AF800A9 /* demo_tw_node_wedding.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_node_wedding.m4a; sourceTree = "<group>"; };
-		005FBB6F8DFDFC39910FB7C1 /* demo_tw_node_factory.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_node_factory.m4a; sourceTree = "<group>"; };
-		4A08B8C1CBD4BF0B862E3540 /* demo_tw_node_later.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_node_later.m4a; sourceTree = "<group>"; };
-		009C5448D05C9BA4144F95F0 /* demo_tw_photo_c1.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_photo_c1.m4a; sourceTree = "<group>"; };
-		B29D49C52465D8858D5AA58A /* demo_tw_photo_w2.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_photo_w2.m4a; sourceTree = "<group>"; };
-		BECBD72952B0AE0873EEFE0B /* demo_tw_photo_worker.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_photo_worker.m4a; sourceTree = "<group>"; };
-		DDB834C7BA5E6DB58ABB64AA /* demo_tw_photo_later.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_photo_later.m4a; sourceTree = "<group>"; };
 		60A4E76FA3CEC3352ED67C22 /* demo_hk_person.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_hk_person.m4a; sourceTree = "<group>"; };
 		98DECAD4282B47596B060B39 /* demo_hk_node_childhood.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_hk_node_childhood.m4a; sourceTree = "<group>"; };
 		FF10C93CCA425319DD062CD0 /* demo_hk_node_wedding.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_hk_node_wedding.m4a; sourceTree = "<group>"; };
@@ -239,6 +234,15 @@
 		38970A1DAD95A5EF03F03C1A /* demo_hk_photo_w2.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_hk_photo_w2.m4a; sourceTree = "<group>"; };
 		3F4A8D8F899A89D2C5440EDB /* demo_hk_photo_worker.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_hk_photo_worker.m4a; sourceTree = "<group>"; };
 		3B3DE5131C88757870F8B530 /* demo_hk_photo_later.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_hk_photo_later.m4a; sourceTree = "<group>"; };
+			04EE16452120D057B87275EC /* demo_tw_person.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_person.m4a; sourceTree = "<group>"; };
+		CA7013C33F51762A5A95D1DA /* demo_tw_node_childhood.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_node_childhood.m4a; sourceTree = "<group>"; };
+		760B046364C7C9F37C8146EB /* demo_tw_node_wedding.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_node_wedding.m4a; sourceTree = "<group>"; };
+		A027E7CF908C35FFE41F6073 /* demo_tw_node_factory.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_node_factory.m4a; sourceTree = "<group>"; };
+		8037363D14B2DE85397995D5 /* demo_tw_node_later.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_node_later.m4a; sourceTree = "<group>"; };
+		9A82061F8A926B4DD3D7979F /* demo_tw_photo_c1.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_photo_c1.m4a; sourceTree = "<group>"; };
+		310D7977EF8CD4D5341A0C3B /* demo_tw_photo_w2.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_photo_w2.m4a; sourceTree = "<group>"; };
+		7B0217DBA35AB10C5F8EB028 /* demo_tw_photo_worker.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_photo_worker.m4a; sourceTree = "<group>"; };
+		E4710BAFB77F51E3C0790DAD /* demo_tw_photo_later.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_photo_later.m4a; sourceTree = "<group>"; };
 	/* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -379,15 +383,15 @@
 				02D5168F69FF16C8134771C2 /* demo_photo_w2.m4a */,
 				53DBD6B469F6F18821328F00 /* demo_photo_worker.m4a */,
 				BFA53C2BF6349F5E27BDB3A6 /* demo_photo_later.m4a */,
-				770B1BD92E91BAF11384C493 /* demo_tw_person.m4a */,
-				5F522F4C9CE9A1C4C3E2F45A /* demo_tw_node_childhood.m4a */,
-				866AE7C318ADAD782AF800A9 /* demo_tw_node_wedding.m4a */,
-				005FBB6F8DFDFC39910FB7C1 /* demo_tw_node_factory.m4a */,
-				4A08B8C1CBD4BF0B862E3540 /* demo_tw_node_later.m4a */,
-				009C5448D05C9BA4144F95F0 /* demo_tw_photo_c1.m4a */,
-				B29D49C52465D8858D5AA58A /* demo_tw_photo_w2.m4a */,
-				BECBD72952B0AE0873EEFE0B /* demo_tw_photo_worker.m4a */,
-				DDB834C7BA5E6DB58ABB64AA /* demo_tw_photo_later.m4a */,
+				04EE16452120D057B87275EC /* demo_tw_person.m4a */,
+				CA7013C33F51762A5A95D1DA /* demo_tw_node_childhood.m4a */,
+				760B046364C7C9F37C8146EB /* demo_tw_node_wedding.m4a */,
+				A027E7CF908C35FFE41F6073 /* demo_tw_node_factory.m4a */,
+				8037363D14B2DE85397995D5 /* demo_tw_node_later.m4a */,
+				9A82061F8A926B4DD3D7979F /* demo_tw_photo_c1.m4a */,
+				310D7977EF8CD4D5341A0C3B /* demo_tw_photo_w2.m4a */,
+				7B0217DBA35AB10C5F8EB028 /* demo_tw_photo_worker.m4a */,
+				E4710BAFB77F51E3C0790DAD /* demo_tw_photo_later.m4a */,
 				60A4E76FA3CEC3352ED67C22 /* demo_hk_person.m4a */,
 				98DECAD4282B47596B060B39 /* demo_hk_node_childhood.m4a */,
 				FF10C93CCA425319DD062CD0 /* demo_hk_node_wedding.m4a */,
@@ -409,6 +413,8 @@
 				2F720CFBC08660AFD5FA0C27 /* DemoPhotos */,
 				22FC21E98453DBD2FA05813E /* Localizable.strings */,
 				B0C1D2E3F405162738495A02 /* zh-Hans.lproj/InfoPlist.strings */,
+				TWB1C2D3E4F5162738495A02 /* zh-TW.lproj/InfoPlist.strings */,
+				HKB1C2D3E4F5162738495A02 /* zh-HK.lproj/InfoPlist.strings */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -534,6 +540,8 @@
 			files = (
 				3E77E11D66B58F5E9F43A908 /* Localizable.strings in Resources */,
 				A0B1C2D3E4F5061728394A01 /* zh-Hans.lproj/InfoPlist.strings in Resources */,
+				TWA1B2C3D4E5061728394A01 /* zh-TW.lproj/InfoPlist.strings in Resources */,
+				HKA1B2C3D4E5061728394A01 /* zh-HK.lproj/InfoPlist.strings in Resources */,
 				E4F5061728394A5B6C7D8E9F /* PrivacyInfo.xcprivacy in Resources */,
 				7C3E9A1B4D5F607182930A1B /* Assets.xcassets in Resources */,
 				578E9E8112EA5DEE8368C039 /* bgm_demo.m4a in Resources */,
@@ -579,15 +587,15 @@
 				F744E13FC5F4CFE30DC6552A /* demo_photo_w2.m4a in Resources */,
 				9A2020B8CC614A692C4296CF /* demo_photo_worker.m4a in Resources */,
 				A239FAFFB765AD09806F9A91 /* demo_photo_later.m4a in Resources */,
-				5B14B53F77739418B87460A0 /* demo_tw_person.m4a in Resources */,
-				B6E998B7EE96423DBBBF0266 /* demo_tw_node_childhood.m4a in Resources */,
-				F5816A9635D009C8B668A709 /* demo_tw_node_wedding.m4a in Resources */,
-				EDFDBB0C94EB8EB63F201CF2 /* demo_tw_node_factory.m4a in Resources */,
-				35037C62BAF02E8867EB19CF /* demo_tw_node_later.m4a in Resources */,
-				23683D73C72DBED00D7F63BE /* demo_tw_photo_c1.m4a in Resources */,
-				0EE149CEC9AB2AF624E56346 /* demo_tw_photo_w2.m4a in Resources */,
-				682C8BC78607D0EFE60544B5 /* demo_tw_photo_worker.m4a in Resources */,
-				611F7A6C9CE6924C8E5F35A8 /* demo_tw_photo_later.m4a in Resources */,
+				A67B31865EA75C1CE74ECA7A /* demo_tw_person.m4a in Resources */,
+				E45CE8FA9660FF8D93DB0462 /* demo_tw_node_childhood.m4a in Resources */,
+				93F0570163C0589D6CAD249F /* demo_tw_node_wedding.m4a in Resources */,
+				2AD43E5066A5271521D5297D /* demo_tw_node_factory.m4a in Resources */,
+				379F6AE935BE3E8ABD8CF639 /* demo_tw_node_later.m4a in Resources */,
+				72BD3C0FFED748DA82817B09 /* demo_tw_photo_c1.m4a in Resources */,
+				49621EF217A5CFF4424ABFC2 /* demo_tw_photo_w2.m4a in Resources */,
+				0165B79B25B69FE285177D0A /* demo_tw_photo_worker.m4a in Resources */,
+				EA6DAF5F36CC0A08A8F32EB2 /* demo_tw_photo_later.m4a in Resources */,
 				A3990FF303A79725D4EA7C15 /* demo_hk_person.m4a in Resources */,
 				2B12269CAC0B6939590DE1D9 /* demo_hk_node_childhood.m4a in Resources */,
 				8E379FAF13A24322FEB00FB4 /* demo_hk_node_wedding.m4a in Resources */,

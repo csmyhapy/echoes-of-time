@@ -375,9 +375,9 @@ enum DemoData {
         person.coverImageFileName = importPhoto("demo_zh_cover", personID: person.id)
         person.bgmFileName = "bgm_demo.m4a"
 
-        // 人物人生旁白
+        // 人物人生旁白（TTSMaker 1606 淑芬，臺灣通用女聲）
         if let f = importAudio("demo_tw_person", personID: person.id) {
-            let note = VoiceNote(scope: .person, audioFileName: f, duration: 23)
+            let note = VoiceNote(scope: .person, audioFileName: f, duration: 31)
             note.person = person
             context.insert(note)
         }
@@ -387,7 +387,7 @@ enum DemoData {
                           yearRange: "1938–1951",
                           summary: "在三合院和曬穀場邊長大，放學就幫阿母餵雞。",
                           story: "我出生在臺南鄉下的三合院，後院是一片稻埕，阿爸種田，阿母顧家事。放了學，我就坐門口寫功課，聽隔壁柑仔店的廣播。日子雖然清苦，那時的天光、蟬鳴，到現在都還記得。",
-                          voice: "demo_tw_node_childhood", voiceDur: 17,
+                          voice: "demo_tw_node_childhood", voiceDur: 21,
                           order: 0, person: person, context: context)
 
         addPhoto("demo_zh_childhood",
@@ -417,7 +417,7 @@ enum DemoData {
                           yearRange: "1960",
                           summary: "一襲紅衫，廟口辦桌，牆上一個大大的囍字。",
                           story: "民國四十九年冬天結的婚。紅襖是跟表姊借的，院子裡擺了八桌，牆上貼大紅囍字。他穿一件洗得發白的中山裝，站得直直的。結婚照是隔年才到照相館補拍的。",
-                          voice: "demo_tw_node_wedding", voiceDur: 15,
+                          voice: "demo_tw_node_wedding", voiceDur: 21,
                           order: 1, person: person, context: context)
 
         addPhoto("demo_zh_wedding",
@@ -449,8 +449,8 @@ enum DemoData {
         let n2 = makeNode("菜市場的歲月",
                           yearRange: "1958–1992",
                           summary: "在攤子前站了三十年，聽慣了市場的叫賣聲。",
-                          story: "四十七年進的菜市場，雞鴨魚肉一擺就是一整天，三班輪著顧。站久了腿會腳，耳朵到現在還嗡嗡的。一整攤姐妹在一起，中午提著鋁便當去食堂，那是我年輕時最有力氣的十幾年。",
-                          voice: "demo_tw_node_factory", voiceDur: 16,
+                          story: "四十七年進的菜市場，雞鴨魚肉一擺就是一整天，三班輪著顧。站久了腿會腫，耳朵到現在還嗡嗡的。一整攤姐妹在一起，中午提著鋁便當去食堂，那是我年輕時最有力氣的十幾年。",
+                          voice: "demo_tw_node_factory", voiceDur: 21,
                           order: 2, person: person, context: context)
 
         let worker = addPhoto("demo_zh_worker",
@@ -483,7 +483,7 @@ enum DemoData {
                           yearRange: "1993–2020",
                           summary: "院子裡曬著菜乾，孫子孫女圍著桌子包水餃。",
                           story: "退休以後，我就在院子裡種點菜，紅了就掛在簷下。孫子孫女一回來，我就擀皮包水餃。日子慢，人也老了，可一大家子坐在一起，心裡就踏實。",
-                          voice: "demo_tw_node_later", voiceDur: 13,
+                          voice: "demo_tw_node_later", voiceDur: 18,
                           order: 3, person: person, context: context)
 
         let later = addPhoto("demo_zh_later",
@@ -508,7 +508,7 @@ enum DemoData {
                    content: "媽，院子裡的菜乾還掛著，我們沒捨得摘，等您回來。",
                    person: person, node: n3, photo: nil, context: context)
         addMessage("林雅琪", role: "family",
-                   content: "阿嬤，我現在也會包了，就是沒您包得好看。",
+                   content: "阿嬤，我現在也會包了，只是沒您包得好看。",
                    person: person, node: nil, photo: later, context: context)
 
         // 人物级留言
@@ -545,7 +545,7 @@ enum DemoData {
         let n0 = makeNode("唐樓童年",
                           yearRange: "1940–1953",
                           summary: "在擠滿街坊的唐樓長大，樓下就是茶餐廳。",
-                          story: "我出世在香港舊區的唐樓，一家幾口住一間房，樓下是茶餐廳，隔籬是街坊。放學就在樓梯口做功課，聽住樓上人同伙計招呼客人。環境擠，可鄰里之間互相幫襯，那份熱鬧到現在都記得。",
+                          story: "我出世在香港舊區的唐樓，一家幾口住一間房，樓下是茶餐廳，隔籬是街坊。放學就在樓梯口做功課，聽住樓下伙計招呼客人。環境擠，可鄰里之間互相幫襯，那份熱鬧到現在都記得。",
                           voice: "demo_hk_node_childhood", voiceDur: 20,
                           order: 0, person: person, context: context)
 
@@ -641,7 +641,7 @@ enum DemoData {
         let n3 = makeNode("晚年生活",
                           yearRange: "1991–2021",
                           summary: "屋企陽台晾著菜乾，孫仔孫女圍著桌子包點心。",
-                          story: "退休以後，我就在陽台種点菜，紅了就掛起來。孫仔孫女一回來，我就擀皮包水餃。日子慢，人也老了，可一家人坐在一起，心裡就安樂。",
+                          story: "退休以後，我就在陽台種點菜，紅了就掛起來。孫仔孫女一回來，我就擀皮包水餃。日子慢，人也老了，可一家人坐在一起，心裡就安樂。",
                           voice: "demo_hk_node_later", voiceDur: 15,
                           order: 3, person: person, context: context)
 
@@ -667,7 +667,7 @@ enum DemoData {
                    content: "媽，陽台的菜乾還掛著，我們捨不得摘，等您回來。",
                    person: person, node: n3, photo: nil, context: context)
         addMessage("陳曉彤", role: "family",
-                   content: "婆婆，我而家都會包啦，就是沒您包得好看。",
+                   content: "婆婆，我而家都會包啦，只不過冇你包得咁好睇。",
                    person: person, node: nil, photo: later, context: context)
 
         // 人物级留言
@@ -685,8 +685,8 @@ enum DemoData {
                                  yearRange: String,
                                  summary: String,
                                  story: String,
-                                 voice: String,
-                                 voiceDur: Int,
+                                 voice: String? = nil,
+                                 voiceDur: Int = 0,
                                  order: Int,
                                  person: Person,
                                  context: ModelContext) -> Node {
@@ -695,7 +695,7 @@ enum DemoData {
         node.person = person
         context.insert(node)
 
-        if let f = importAudio(voice, personID: person.id) {
+        if let voice, let f = importAudio(voice, personID: person.id) {
             let note = VoiceNote(scope: .node, targetID: node.id, audioFileName: f, duration: voiceDur)
             note.person = person
             context.insert(note)
