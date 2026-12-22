@@ -117,6 +117,11 @@
 		49621EF217A5CFF4424ABFC2 /* demo_tw_photo_w2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 310D7977EF8CD4D5341A0C3B /* demo_tw_photo_w2.m4a */; };
 		0165B79B25B69FE285177D0A /* demo_tw_photo_worker.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7B0217DBA35AB10C5F8EB028 /* demo_tw_photo_worker.m4a */; };
 		EA6DAF5F36CC0A08A8F32EB2 /* demo_tw_photo_later.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E4710BAFB77F51E3C0790DAD /* demo_tw_photo_later.m4a */; };
+			8D5E42531E54758FEA7A108D /* demo_tw_worker.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 27296C8B364591AF574EA9A3 /* demo_tw_worker.jpg */; };
+		4F67A40F0E22117387CEF42B /* demo_tw_k1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = EAD3CA0F313818D66B9025F6 /* demo_tw_k1.jpg */; };
+		67D42D440929AFDE3241C30A /* demo_tw_l1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = CB896C91C25DB0B2C12BF49E /* demo_tw_l1.jpg */; };
+		4B2F88FBEEFCD4E0E773660E /* demo_hk_c1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 2EDE7EFACF5401887561BBB5 /* demo_hk_c1.jpg */; };
+		B65AAAB766A65B40F8CD9EE5 /* demo_hk_l1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = D86D6EDA852A8C5C24F235B7 /* demo_hk_l1.jpg */; };
 	/* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -243,6 +248,11 @@
 		310D7977EF8CD4D5341A0C3B /* demo_tw_photo_w2.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_photo_w2.m4a; sourceTree = "<group>"; };
 		7B0217DBA35AB10C5F8EB028 /* demo_tw_photo_worker.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_photo_worker.m4a; sourceTree = "<group>"; };
 		E4710BAFB77F51E3C0790DAD /* demo_tw_photo_later.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_tw_photo_later.m4a; sourceTree = "<group>"; };
+			27296C8B364591AF574EA9A3 /* demo_tw_worker.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo_tw_worker.jpg; sourceTree = "<group>"; };
+		EAD3CA0F313818D66B9025F6 /* demo_tw_k1.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo_tw_k1.jpg; sourceTree = "<group>"; };
+		CB896C91C25DB0B2C12BF49E /* demo_tw_l1.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo_tw_l1.jpg; sourceTree = "<group>"; };
+		2EDE7EFACF5401887561BBB5 /* demo_hk_c1.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo_hk_c1.jpg; sourceTree = "<group>"; };
+		D86D6EDA852A8C5C24F235B7 /* demo_hk_l1.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = demo_hk_l1.jpg; sourceTree = "<group>"; };
 	/* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -338,6 +348,11 @@
 				B7C02096B63E8A2B136C4F91 /* demo_zh_l1.jpg */,
 				87A65D1E0C3D00EAC57E9C8B /* demo_zh_l2.jpg */,
 				621D2D77868F101D45F1CFA5 /* demo_zh_l3.jpg */,
+				27296C8B364591AF574EA9A3 /* demo_tw_worker.jpg */,
+				EAD3CA0F313818D66B9025F6 /* demo_tw_k1.jpg */,
+				CB896C91C25DB0B2C12BF49E /* demo_tw_l1.jpg */,
+				2EDE7EFACF5401887561BBB5 /* demo_hk_c1.jpg */,
+				D86D6EDA852A8C5C24F235B7 /* demo_hk_l1.jpg */,
 			);
 			path = DemoPhotos;
 			sourceTree = "<group>";
@@ -578,6 +593,11 @@
 				CC4BC2D5F3860574FA0F0D7D /* demo_zh_l1.jpg in Resources */,
 				1DCCF70B9B0AFE038B11590B /* demo_zh_l2.jpg in Resources */,
 				C4843DBB028AB7F21FDFA9F9 /* demo_zh_l3.jpg in Resources */,
+				8D5E42531E54758FEA7A108D /* demo_tw_worker.jpg in Resources */,
+				4F67A40F0E22117387CEF42B /* demo_tw_k1.jpg in Resources */,
+				67D42D440929AFDE3241C30A /* demo_tw_l1.jpg in Resources */,
+				4B2F88FBEEFCD4E0E773660E /* demo_hk_c1.jpg in Resources */,
+				B65AAAB766A65B40F8CD9EE5 /* demo_hk_l1.jpg in Resources */,
 				88EA53C1183030727ED9FA33 /* demo_person.m4a in Resources */,
 				1C89572FE3679D1D874DB376 /* demo_node_childhood.m4a in Resources */,
 				51653F9C77EAC9668A478A46 /* demo_node_wedding.m4a in Resources */,

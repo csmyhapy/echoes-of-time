@@ -453,12 +453,12 @@ enum DemoData {
                           voice: "demo_tw_node_factory", voiceDur: 21,
                           order: 2, person: person, context: context)
 
-        let worker = addPhoto("demo_zh_worker",
+        let worker = addPhoto("demo_tw_worker",
                               caption: "攤位前的光景",
                               story: "我在這個攤子前站了三十年，閉著眼都知道哪樣貨賣得快。",
                               audio: "demo_tw_photo_worker",
                               node: n2, person: person, order: 0, context: context)
-        addPhoto("demo_zh_k1",
+        addPhoto("demo_tw_k1",
                  caption: "攤上的姐妹合影",
                  story: "一整攤姐妹在市場門口合影，藍外套、工作帽。",
                  node: n2, person: person, order: 1, context: context)
@@ -491,7 +491,7 @@ enum DemoData {
                              story: "孫女包得歪歪扭扭，還非要擺在最中間。",
                              audio: "demo_tw_photo_later",
                              node: n3, person: person, order: 0, context: context)
-        addPhoto("demo_zh_l1",
+        addPhoto("demo_tw_l1",
                  caption: "簷下掛的菜乾",
                  story: "菜乾紅了就掛在簷下，一串一串的。",
                  node: n3, person: person, order: 1, context: context)
@@ -553,7 +553,7 @@ enum DemoData {
                  caption: "舊樓門前，八歲那年",
                  story: "這是我八歲，站在唐樓門前，身後是舊牆。",
                  node: n0, person: person, order: 0, context: context)
-        addPhoto("demo_zh_c1",
+        addPhoto("demo_hk_c1",
                  caption: "在街上玩耍",
                  story: "夏天打著赤腳在街口跑，涼風一吹，舒服得很。",
                  audio: "demo_hk_photo_c1",
@@ -650,7 +650,7 @@ enum DemoData {
                              story: "孫女包得歪歪扭扭，還非要放最中間。",
                              audio: "demo_hk_photo_later",
                              node: n3, person: person, order: 0, context: context)
-        addPhoto("demo_zh_l1",
+        addPhoto("demo_hk_l1",
                  caption: "陽台晾的菜乾",
                  story: "菜乾紅了就掛在陽台，一串一串。",
                  node: n3, person: person, order: 1, context: context)
