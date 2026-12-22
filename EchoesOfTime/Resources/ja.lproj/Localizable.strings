@@ -305,3 +305,7 @@
 "restore.restored" = "購入を復元しました。";
 "restore.noEntitlement" = "このApple IDに過去の購入が見つかりません。";
 "restore.failed" = "購入を復元できませんでした。後でもう一度お試しください。";
+"pdf.lifeStory.title" = "Life Story";
+"pdf.toc.title" = "Contents";
+"pdf.album.footnote" = "Memory Album";
+"pdf.closing" = "— The End —";

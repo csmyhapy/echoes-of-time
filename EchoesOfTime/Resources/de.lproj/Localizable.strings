@@ -305,3 +305,7 @@
 "restore.restored" = "Einkäufe erfolgreich wiederhergestellt.";
 "restore.noEntitlement" = "Für diese Apple-ID wurde kein früherer Kauf gefunden.";
 "restore.failed" = "Einkäufe konnten nicht wiederhergestellt werden. Später erneut versuchen.";
+"pdf.lifeStory.title" = "Life Story";
+"pdf.toc.title" = "Contents";
+"pdf.album.footnote" = "Memory Album";
+"pdf.closing" = "— The End —";

@@ -305,3 +305,7 @@
 "restore.restored" = "구매가 복원되었습니다.";
 "restore.noEntitlement" = "이 Apple ID에 이전 구매 내역이 없습니다.";
 "restore.failed" = "구매를 복원할 수 없습니다. 나중에 다시 시도하세요.";
+"pdf.lifeStory.title" = "Life Story";
+"pdf.toc.title" = "Contents";
+"pdf.album.footnote" = "Memory Album";
+"pdf.closing" = "— The End —";

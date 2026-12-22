@@ -304,3 +304,7 @@
 "restore.restored" = "已成功恢复购买。";
 "restore.noEntitlement" = "该 Apple ID 名下没有可恢复的购买。";
 "restore.failed" = "恢复购买失败，请稍后重试。";
+"pdf.lifeStory.title" = "人生故事";
+"pdf.toc.title" = "目录";
+"pdf.album.footnote" = "回忆画册";
+"pdf.closing" = "— 完 —";

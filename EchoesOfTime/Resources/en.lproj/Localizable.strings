@@ -304,3 +304,7 @@
 "restore.restored" = "Purchases restored successfully.";
 "restore.noEntitlement" = "No previous purchase found for this Apple ID.";
 "restore.failed" = "Couldn't restore purchases. Please try again later.";
+"pdf.lifeStory.title" = "Life Story";
+"pdf.toc.title" = "Contents";
+"pdf.album.footnote" = "Memory Album";
+"pdf.closing" = "— The End —";

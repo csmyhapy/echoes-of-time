@@ -42,6 +42,11 @@ enum ShareExporter {
     /// 回信文本前缀（与网页里生成的保持一致）
     static let replyPrefix = "ECHOES-REPLY-1:"
 
+    /// 当前界面语言代码（与 AppState 写入 UserDefaults 的 key 一致），用于 HTML lang 标记
+    private static var currentLanguageCode: String {
+        UserDefaults.standard.string(forKey: "appLanguage") ?? "en"
+    }
+
     // MARK: 分享网页（单个 .html，图片与旁白全部内嵌）
 
     static func makePage(photo: Photo, person: Person, personID: UUID) -> URL? {
@@ -74,7 +79,7 @@ enum ShareExporter {
 
         let html = """
         <!doctype html>
-        <html lang="zh-Hans">
+        <html lang="\(currentLanguageCode)">
         <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -780,7 +785,7 @@ private enum AlbumBookRenderer {
                     case .toc:
                         img = shot(PageFrame(page: nil) { TableOfContentsView(nodes: nodes, dividerPage: dividerPage) })
                     case .lifeStory(let paras, let sig):
-                        img = shot(PageFrame(page: pageNo) { StoryPageView(eyebrow: "LIFE STORY", title: "人生故事", paragraphs: paras, signature: sig) })
+                        img = shot(PageFrame(page: pageNo) { StoryPageView(eyebrow: "LIFE STORY", title: String(localized: "pdf.lifeStory.title"), paragraphs: paras, signature: sig) })
                     case .divider(let node):
                         img = shot(PageFrame(page: pageNo) { DividerView(node: node) })
                     case .chapterStory(let node, let paras, let sig):
@@ -880,7 +885,7 @@ private struct CoverView: View {
                     .lineSpacing(6)
             }
             Spacer()
-            Text("Echoes of Time · 回忆画册")
+            Text("Echoes of Time · \(String(localized: "pdf.album.footnote"))")
                 .font(.system(size: 11))
                 .foregroundColor(.gray)
                 .padding(.bottom, 40)
@@ -895,7 +900,7 @@ private struct TableOfContentsView: View {
     let dividerPage: [UUID: Int]
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text("目录")
+            Text(String(localized: "pdf.toc.title"))
                 .font(.system(size: 30, weight: .bold))
                 .padding(.bottom, 8)
             ForEach(nodes, id: \.id) { n in
@@ -1038,7 +1043,7 @@ private struct ClosingView: View {
     var body: some View {
         VStack {
             Spacer()
-            Text("— 完 —")
+            Text(String(localized: "pdf.closing"))
                 .font(.system(size: 16))
                 .foregroundColor(.secondary)
             Spacer()

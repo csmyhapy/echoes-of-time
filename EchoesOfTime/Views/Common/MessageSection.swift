@@ -111,9 +111,14 @@ struct MessageSection: View {
     }
 
     private var moreText: String {
-        appState.language == .zhHans
-        ? (expanded ? "收起" : "查看全部 \(messages.count) 条留言")
-        : (expanded ? "Show less" : "Show all \(messages.count) messages")
+        switch appState.language {
+        case .zhHans:
+            return expanded ? "收起" : "查看全部 \(messages.count) 条留言"
+        case .zhTW, .zhHK:
+            return expanded ? "收起" : "查看全部 \(messages.count) 條留言"
+        default:
+            return expanded ? "Show less" : "Show all \(messages.count) messages"
+        }
     }
 
     private func messageRow(_ msg: Message) -> some View {
@@ -184,10 +189,11 @@ struct AIWriteHelper: View {
 
     let kind: Kind
     @State private var copied = false
+    @Environment(AppState.self) private var appState
 
-    /// 中文环境展示中文提示词，其余语言展示英文提示词
+    /// 中文环境（简/繁）展示中文提示词，其余语言展示英文提示词
     private var isChinese: Bool {
-        (Bundle.main.preferredLocalizations.first ?? "en").hasPrefix("zh")
+        appState.language == .zhHans || appState.language == .zhTW || appState.language == .zhHK
     }
 
     var body: some View {

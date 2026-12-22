@@ -22,12 +22,16 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     case ja = "ja"
     case ko = "ko"
     case zhHans = "zh-Hans"
+    case zhTW = "zh-TW"
+    case zhHK = "zh-HK"
 
     var id: String { rawValue }
 
     var displayName: String {
         switch self {
-        case .zhHans: return "中文"
+        case .zhHans: return "简体中文"
+        case .zhTW: return "繁體中文（台灣）"
+        case .zhHK: return "繁體中文（港澳）"
         case .en: return "English"
         case .es: return "Español"
         case .fr: return "Français"
@@ -46,15 +50,23 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     static var deviceDefault: AppLanguage {
         for preferred in Locale.preferredLanguages {
             let lower = preferred.lowercased()
-            // 精确或前缀匹配已支持语言（en-US → en，zh-Hans-CN → zh-Hans）
-            if let match = allCases.first(where: {
-                lower == $0.rawValue.lowercased()
-                || lower.hasPrefix($0.rawValue.lowercased() + "-")
-            }) {
-                return match
+            // 非中文语种：精确或前缀匹配已支持语言（en-US → en）
+            if !lower.hasPrefix("zh") {
+                if let match = allCases.first(where: {
+                    $0.rawValue != "zh-Hans" && $0.rawValue != "zh-TW" && $0.rawValue != "zh-HK"
+                    && (lower == $0.rawValue.lowercased()
+                        || lower.hasPrefix($0.rawValue.lowercased() + "-"))
+                }) {
+                    return match
+                }
+                continue
             }
-            // 繁体等中文变体暂时统一使用简体资源
-            if lower.hasPrefix("zh") { return .zhHans }
+            // 中文变体：按地区与文字标记区分简/繁
+            if lower.contains("tw") || lower == "zh-hant" { return .zhTW }
+            if lower.contains("hk") || lower.contains("mo") { return .zhHK }
+            if lower.contains("hans") || lower.contains("cn") || lower.contains("sg") { return .zhHans }
+            // 裸 zh 兜底回简体，避免把大陆设备误判为繁体
+            return .zhHans
         }
         return .en
     }

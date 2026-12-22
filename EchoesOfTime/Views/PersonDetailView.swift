@@ -40,12 +40,14 @@ struct PersonDetailView: View {
         let nodes = sortedNodes
         guard nodes.count >= 2 else { return nil }
 
+        let order = orderWarningText
+
         // 同年并列：起始年相同的章节成组
         var sameYear = [String]()
         let groups = Dictionary(grouping: nodes, by: { $0.displayStartYear })
         for (year, group) in groups where group.count >= 2 {
-            let names = group.map { $0.name }.joined(separator: "、")
-            sameYear.append("\(year)年：\(names)")
+            let names = group.map { $0.name }.joined(separator: order.nameSep)
+            sameYear.append("\(year)\(order.yearSuffix)：\(names)")
         }
 
         // 仅当没有手动顺序（sortOrder/webOrder 全0，纯按年代排）时检查年代倒退
@@ -58,9 +60,21 @@ struct PersonDetailView: View {
 
         if sameYear.isEmpty && regress.isEmpty { return nil }
         var parts = [String]()
-        if !sameYear.isEmpty { parts.append("起始年相同（按创建先后排列）：" + sameYear.joined(separator: "；")) }
-        if !regress.isEmpty { parts.append("年代排列倒退：" + regress.joined(separator: "；")) }
+        if !sameYear.isEmpty { parts.append(order.sameTitle + sameYear.joined(separator: order.itemSep)) }
+        if !regress.isEmpty { parts.append(order.regTitle + regress.joined(separator: order.itemSep)) }
         return parts.joined(separator: "\n")
+    }
+
+    /// 章节顺序提醒的分语言模板
+    private var orderWarningText: (yearSuffix: String, nameSep: String, itemSep: String, sameTitle: String, regTitle: String) {
+        switch appState.language {
+        case .zhHans:
+            return ("年", "、", "；", "起始年相同（按创建先后排列）：", "年代排列倒退：")
+        case .zhTW, .zhHK:
+            return ("年", "、", "；", "起始年相同（按建立先後排列）：", "年代排列倒退：")
+        default:
+            return ("", ", ", "; ", "Same start year (ordered by creation): ", "Chronological regression: ")
+        }
     }
 
     var body: some View {
@@ -248,10 +262,14 @@ struct PersonDetailView: View {
 
     private var timelineMoreText: String {
         let hidden = max(0, sortedNodes.count - 3)
-        if appState.language == .zhHans {
+        switch appState.language {
+        case .zhHans:
             return timelineExpanded ? "收起" : "展开全部 \(sortedNodes.count) 个章节（还有 \(hidden) 个）"
+        case .zhTW, .zhHK:
+            return timelineExpanded ? "收起" : "展開全部 \(sortedNodes.count) 個章節（還有 \(hidden) 個）"
+        default:
+            return timelineExpanded ? "Show less" : "Show all \(sortedNodes.count) chapters"
         }
-        return timelineExpanded ? "Show less" : "Show all \(sortedNodes.count) chapters"
     }
 
     // MARK: - 人生故事（折叠）

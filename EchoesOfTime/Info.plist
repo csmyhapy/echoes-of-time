@@ -24,6 +24,8 @@
 	<array>
 		<string>en</string>
 		<string>zh-Hans</string>
+		<string>zh-TW</string>
+		<string>zh-HK</string>
 		<string>es</string>
 		<string>fr</string>
 		<string>de</string>

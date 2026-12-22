@@ -2,7 +2,7 @@
 //  PrivacyPolicyView.swift
 //  EchoesOfTime
 //
-//  App 内隐私政策页（中英双语，随界面语言切换）
+//  App 内隐私政策页（简中 / 繁中 / 英文，随界面语言切换）
 //
 
 import SwiftUI
@@ -11,15 +11,19 @@ struct PrivacyPolicyView: View {
 
     @Environment(AppState.self) private var appState
 
-    private var isZh: Bool { appState.language == .zhHans }
+    private var language: AppLanguage { appState.language }
+    private var isChinese: Bool {
+        language == .zhHans || language == .zhTW || language == .zhHK
+    }
+    private var isHant: Bool { language == .zhTW || language == .zhHK }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(isZh ? "隐私政策" : "Privacy Policy")
+                    Text(title)
                         .font(.system(size: 26, weight: .bold))
-                    Text(isZh ? "最后更新：2026 年 11 月" : "Last updated: November 2026")
+                    Text(updatedDate)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -44,9 +48,7 @@ struct PrivacyPolicyView: View {
 
                 Divider()
 
-                Text(isZh
-                     ? "如对本政策有疑问，请联系：support@lifememory.life"
-                     : "Questions about this policy? Contact us at support@lifememory.life")
+                Text(contactLine)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -54,20 +56,53 @@ struct PrivacyPolicyView: View {
             .padding(.vertical, 20)
             .readableCentered()
         }
-        .navigationTitle(isZh ? "隐私政策" : "Privacy")
+        .navigationTitle(navTitle)
         .navigationBarTitleDisplayMode(.inline)
     }
 
     // MARK: - 文案
 
+    private var title: String {
+        if isChinese { return isHant ? "隱私政策" : "隐私政策" }
+        return "Privacy Policy"
+    }
+
+    private var updatedDate: String {
+        if isChinese { return isHant ? "最後更新：2026 年 11 月" : "最后更新：2026 年 11 月" }
+        return "Last updated: November 2026"
+    }
+
+    private var navTitle: String {
+        if isChinese { return isHant ? "隱私政策" : "隐私政策" }
+        return "Privacy"
+    }
+
+    private var contactLine: String {
+        if isChinese {
+            return isHant
+                ? "如對本政策有疑問，請聯繫：support@lifememory.life"
+                : "如对本政策有疑问，请联系：support@lifememory.life"
+        }
+        return "Questions about this policy? Contact us at support@lifememory.life"
+    }
+
     private var summary: String {
-        isZh
-        ? "岁月回声把你的内容完全保存在这台设备上。你录入的照片、录音、文字和留言不会被上传、收集或分析；购买由 Apple 通过 App Store 单独处理。"
-        : "Echoes of Time keeps your content entirely on this device. The photos, recordings, text and messages you add are never uploaded, collected or analysed. Purchases are handled separately by Apple through the App Store."
+        switch language {
+        case .zhHans:
+            return "岁月回声把你的内容完全保存在这台设备上。你录入的照片、录音、文字和留言不会被上传、收集或分析；购买由 Apple 通过 App Store 单独处理。"
+        case .zhTW, .zhHK:
+            return "歲月回聲把你的內容完全保存在這台裝置上。你錄入的照片、錄音、文字和留言不會被上傳、收集或分析；購買由 Apple 通過 App Store 單獨處理。"
+        default:
+            return "Echoes of Time keeps your content entirely on this device. The photos, recordings, text and messages you add are never uploaded, collected or analysed. Purchases are handled separately by Apple through the App Store."
+        }
     }
 
     private var sections: [(heading: String, body: String)] {
-        isZh ? zhSections : enSections
+        switch language {
+        case .zhHans: return zhSections
+        case .zhTW, .zhHK: return zhHantSections
+        default: return enSections
+        }
     }
 
     private let enSections: [(heading: String, body: String)] = [
@@ -132,5 +167,37 @@ struct PrivacyPolicyView: View {
 
         ("政策变更",
          "本政策如有变更，更新后的版本会显示在 App 内，并修订上方的日期。")
+    ]
+
+    private let zhHantSections: [(heading: String, body: String)] = [
+        ("我們收集什麼",
+         "什麼都不收集。App 沒有帳號、沒有登入、沒有伺服器，也沒有任何統計 SDK。App 內不含第三方追蹤、廣告或崩潰回報框架；支付資訊由 Apple 處理，App 不接觸。"),
+
+        ("內容存在哪裡",
+         "所有檔案、圖片、錄音和留言，都寫入這台裝置上 App 自己的私有儲存空間。除非你主動匯出，否則這些檔案不會與其他 App 共用。"),
+
+        ("裝置備份",
+         "如果你為這台裝置開啟了 iCloud 備份或電腦備份，iOS 可能會把 App 的資料一併包含在備份中。這類備份由 Apple 按其條款處理，我們不會收到副本。"),
+
+        ("我們申請的權限",
+         "相簿：用於從圖庫中選擇照片。麥克風：僅在你錄製語音旁白時使用。面容 ID / 觸控 ID：僅在你開啟隱私鎖時用於解鎖。以上處理全部在裝置本地完成，不會發往任何地方。"),
+
+        ("分享與匯出",
+         "匯出 PDF 或檔案包始終由你主動發起。使用系統分享面板時，匯出檔案會離開 App，交由你選擇的目標（檔案、郵件、隔空投送等）處理。"),
+
+        ("內購與支付",
+         "購買（入門版、升級包或完整版買斷）由 Apple 通過 App Store 完成，App 不會取得你的卡號或支付資訊。購買收據由 Apple 託管，App 只在本機查詢目前權益，並通過「恢復購買」向 Apple 校驗。我們不儲存交易記錄，也不處理退款，退款請通過 Apple 申請。"),
+
+        ("無廣告、無畫像",
+         "我們不做使用者畫像，不跨 App 或網站追蹤你，也不向任何人出售或共用資料。"),
+
+        ("兒童",
+         "本 App 面向為家人保存記憶的成年人，不面向 13 歲以下兒童，也不向任何人收集個人資訊。"),
+
+        ("刪除你的資料",
+         "在 App 內刪除檔案會立即刪除對應的照片與音訊；刪除 App 會從裝置上清除它的全部資料。我們這邊沒有副本，因為我們從未持有。"),
+
+        ("政策變更",
+         "本政策如有變更，更新後的版本會顯示在 App 內，並修訂上方的日期。")
     ]
 }

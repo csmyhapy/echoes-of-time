@@ -305,3 +305,7 @@
 "restore.restored" = "Aankopen succesvol hersteld.";
 "restore.noEntitlement" = "Geen eerdere aankoop gevonden voor deze Apple ID.";
 "restore.failed" = "Aankopen herstellen mislukt. Probeer later opnieuw.";
+"pdf.lifeStory.title" = "Life Story";
+"pdf.toc.title" = "Contents";
+"pdf.album.footnote" = "Memory Album";
+"pdf.closing" = "— The End —";

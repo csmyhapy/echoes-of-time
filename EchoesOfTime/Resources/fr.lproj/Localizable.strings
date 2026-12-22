@@ -305,3 +305,7 @@
 "restore.restored" = "Achats restaurés avec succès.";
 "restore.noEntitlement" = "Aucun achat trouvé pour cet Apple ID.";
 "restore.failed" = "Impossible de restaurer les achats. Réessayez plus tard.";
+"pdf.lifeStory.title" = "Life Story";
+"pdf.toc.title" = "Contents";
+"pdf.album.footnote" = "Memory Album";
+"pdf.closing" = "— The End —";

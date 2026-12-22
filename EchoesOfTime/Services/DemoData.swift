@@ -2,9 +2,11 @@
 //  DemoData.swift
 //  EchoesOfTime
 //
-//  演示档案：中英文各一套，按当前界面语言自动选择。
+//  演示档案：按当前界面语言自动选择。
 //  英文界面 → Eleanor Whitfield（约克郡乡村教师）
-//  中文界面 → 王秀兰（长沙纺织厂女工）
+//  简体中文 → 王秀兰（长沙纺织厂女工）
+//  繁體中文（台灣）→ 林玉貞（臺南菜市場一輩子）
+//  繁體中文（港澳）→ 陳少芳（香港唐樓、茶餐廳與製衣廠打工）
 //  照片与旁白为打包在 App 内的示例资源，首次插入时复制到本地媒体目录。
 //
 
@@ -19,6 +21,10 @@ enum DemoData {
         switch language {
         case .zhHans:
             insertChinese(into: context)
+        case .zhTW:
+            insertTaiwan(into: context)
+        case .zhHK:
+            insertHK(into: context)
         case .en, .es, .fr, .de, .ptBR, .it, .nl, .ja, .ko:
             // 各语言 demo 尚未制作前，先回退英文档案，界面文案仍为本地语言
             insertEnglish(into: context)
@@ -30,6 +36,8 @@ enum DemoData {
         switch person.name {
         case "Eleanor Whitfield": return .en
         case "王秀兰": return .zhHans
+        case "林玉貞": return .zhTW
+        case "陳少芳": return .zhHK
         default: return nil
         }
     }
@@ -347,6 +355,324 @@ enum DemoData {
         // 人物级留言
         addMessage("陈小雨", role: "family",
                    content: "奶奶，我们把您的照片和话都留着，想您了就翻一翻。",
+                   person: person, node: nil, photo: nil, context: context)
+
+        try? context.save()
+    }
+
+    // MARK: - 繁體中文（台灣）演示
+
+    @MainActor
+    private static func insertTaiwan(into context: ModelContext) {
+        let person = Person(
+            name: "林玉貞",
+            birthYear: "1938–2020",
+            summary: "臺南鄉下長大，一輩子在菜市場忙進忙出。她留著每張孫子的畢業紀念冊、親戚寄來的拜年卡，還有丈夫年輕時寫的情書。",
+            story: "這是為了體驗「歲月回聲」而做的虛構示範檔案。林玉貞的人生是編的，但章節的骨架是真的：一段人生一個章節，配上當時的照片、聲音和幾句家常話。",
+            isDemo: true
+        )
+        context.insert(person)
+        person.coverImageFileName = importPhoto("demo_zh_cover", personID: person.id)
+        person.bgmFileName = "bgm_demo.m4a"
+
+        // 人物人生旁白
+        if let f = importAudio("demo_tw_person", personID: person.id) {
+            let note = VoiceNote(scope: .person, audioFileName: f, duration: 23)
+            note.person = person
+            context.insert(note)
+        }
+
+        // 第一章 鄉下童年
+        let n0 = makeNode("鄉下童年",
+                          yearRange: "1938–1951",
+                          summary: "在三合院和曬穀場邊長大，放學就幫阿母餵雞。",
+                          story: "我出生在臺南鄉下的三合院，後院是一片稻埕，阿爸種田，阿母顧家事。放了學，我就坐門口寫功課，聽隔壁柑仔店的廣播。日子雖然清苦，那時的天光、蟬鳴，到現在都還記得。",
+                          voice: "demo_tw_node_childhood", voiceDur: 17,
+                          order: 0, person: person, context: context)
+
+        addPhoto("demo_zh_childhood",
+                 caption: "老家門前，八歲那年",
+                 story: "這是我八歲，站在三合院門前，身後是土牆。",
+                 node: n0, person: person, order: 0, context: context)
+        addPhoto("demo_zh_c1",
+                 caption: "在田邊玩耍",
+                 story: "夏天打著赤腳在田埂邊跑，水剛過小腿，清涼得很。",
+                 audio: "demo_tw_photo_c1",
+                 node: n0, person: person, order: 1, context: context)
+        addPhoto("demo_zh_c2",
+                 caption: "村裡的小學",
+                 story: "教室就在廟旁邊，木課桌，土牆上一塊黑板，我們坐長板凳。",
+                 node: n0, person: person, order: 2, context: context)
+        addPhoto("demo_zh_c3",
+                 caption: "阿母在河邊洗衣",
+                 story: "阿母蹲在石階上搓衣服，一下一下，聲音傳得很遠。",
+                 node: n0, person: person, order: 3, context: context)
+
+        addMessage("林俊男", role: "family",
+                   content: "阿姊，你總是講那片稻埕，我記得。那年夏天你把我從水裡拉上來，自己也嚇得一身濕。",
+                   person: person, node: n0, photo: nil, context: context)
+
+        // 第二章 我們的婚禮
+        let n1 = makeNode("我們的婚禮",
+                          yearRange: "1960",
+                          summary: "一襲紅衫，廟口辦桌，牆上一個大大的囍字。",
+                          story: "民國四十九年冬天結的婚。紅襖是跟表姊借的，院子裡擺了八桌，牆上貼大紅囍字。他穿一件洗得發白的中山裝，站得直直的。結婚照是隔年才到照相館補拍的。",
+                          voice: "demo_tw_node_wedding", voiceDur: 15,
+                          order: 1, person: person, context: context)
+
+        addPhoto("demo_zh_wedding",
+                 caption: "結婚那天，院子裡",
+                 story: "結婚那天院子裡辦桌，親戚都來了。",
+                 node: n1, person: person, order: 0, context: context)
+        addPhoto("demo_zh_w1",
+                 caption: "院子裡擺了八桌",
+                 story: "鄉親圍坐在方桌旁，牆上貼著大紅囍字。",
+                 node: n1, person: person, order: 1, context: context)
+        let w2 = addPhoto("demo_zh_w2",
+                          caption: "隔年補拍的結婚照",
+                          story: "照相館補拍的，他嫌自己站太直，像根竹竿。",
+                          audio: "demo_tw_photo_w2",
+                          node: n1, person: person, order: 2, context: context)
+        addPhoto("demo_zh_w3",
+                 caption: "陪嫁的木箱和被褥",
+                 story: "木箱、紅被褥、搪瓷臉盆，一樣一樣擺好。",
+                 node: n1, person: person, order: 3, context: context)
+
+        addMessage("陳金鳳", role: "family",
+                   content: "紅襖是我陪你去借的，你穿上就一直笑，新郎官站得比竹竿還直。",
+                   person: person, node: n1, photo: nil, context: context)
+        addMessage("陳金鳳", role: "family",
+                   content: "這張補拍的，你倆站得真端正，像畫裡的人。",
+                   person: person, node: nil, photo: w2, context: context)
+
+        // 第三章 菜市場的歲月
+        let n2 = makeNode("菜市場的歲月",
+                          yearRange: "1958–1992",
+                          summary: "在攤子前站了三十年，聽慣了市場的叫賣聲。",
+                          story: "四十七年進的菜市場，雞鴨魚肉一擺就是一整天，三班輪著顧。站久了腿會腳，耳朵到現在還嗡嗡的。一整攤姐妹在一起，中午提著鋁便當去食堂，那是我年輕時最有力氣的十幾年。",
+                          voice: "demo_tw_node_factory", voiceDur: 16,
+                          order: 2, person: person, context: context)
+
+        let worker = addPhoto("demo_zh_worker",
+                              caption: "攤位前的光景",
+                              story: "我在這個攤子前站了三十年，閉著眼都知道哪樣貨賣得快。",
+                              audio: "demo_tw_photo_worker",
+                              node: n2, person: person, order: 0, context: context)
+        addPhoto("demo_zh_k1",
+                 caption: "攤上的姐妹合影",
+                 story: "一整攤姐妹在市場門口合影，藍外套、工作帽。",
+                 node: n2, person: person, order: 1, context: context)
+        addPhoto("demo_zh_k2",
+                 caption: "食堂的鋁便當",
+                 story: "中午提著便當去食堂，姐妹們湊一桌吃飯。",
+                 node: n2, person: person, order: 2, context: context)
+        addPhoto("demo_zh_k3",
+                 caption: "下班騎車回家",
+                 story: "下班路上一排人騎腳踏車，路邊的楊葉子沙沙作響。",
+                 node: n2, person: person, order: 3, context: context)
+
+        addMessage("張玉嬌", role: "family",
+                   content: "三班的姐妹都還記得你，市場一鬧，你說話最響。",
+                   person: person, node: n2, photo: nil, context: context)
+        addMessage("張玉嬌", role: "family",
+                   content: "這個攤位我也熟，我們當年就是在它旁邊收的攤。",
+                   person: person, node: nil, photo: worker, context: context)
+
+        // 第四章 晚年生活
+        let n3 = makeNode("晚年生活",
+                          yearRange: "1993–2020",
+                          summary: "院子裡曬著菜乾，孫子孫女圍著桌子包水餃。",
+                          story: "退休以後，我就在院子裡種點菜，紅了就掛在簷下。孫子孫女一回來，我就擀皮包水餃。日子慢，人也老了，可一大家子坐在一起，心裡就踏實。",
+                          voice: "demo_tw_node_later", voiceDur: 13,
+                          order: 3, person: person, context: context)
+
+        let later = addPhoto("demo_zh_later",
+                             caption: "和孫子孫女包水餃",
+                             story: "孫女包得歪歪扭扭，還非要擺在最中間。",
+                             audio: "demo_tw_photo_later",
+                             node: n3, person: person, order: 0, context: context)
+        addPhoto("demo_zh_l1",
+                 caption: "簷下掛的菜乾",
+                 story: "菜乾紅了就掛在簷下，一串一串的。",
+                 node: n3, person: person, order: 1, context: context)
+        addPhoto("demo_zh_l2",
+                 caption: "公園裡曬太陽",
+                 story: "午後帶孫子在公園長椅上坐坐，曬曬太陽。",
+                 node: n3, person: person, order: 2, context: context)
+        addPhoto("demo_zh_l3",
+                 caption: "年夜飯全家福",
+                 story: "一大家子圍圓桌坐滿，桌上有魚有水餃。",
+                 node: n3, person: person, order: 3, context: context)
+
+        addMessage("王秀英", role: "family",
+                   content: "媽，院子裡的菜乾還掛著，我們沒捨得摘，等您回來。",
+                   person: person, node: n3, photo: nil, context: context)
+        addMessage("林雅琪", role: "family",
+                   content: "阿嬤，我現在也會包了，就是沒您包得好看。",
+                   person: person, node: nil, photo: later, context: context)
+
+        // 人物级留言
+        addMessage("林雅琪", role: "family",
+                   content: "阿嬤，我們把您的照片和話都留著，想您了就翻一翻。",
+                   person: person, node: nil, photo: nil, context: context)
+
+        try? context.save()
+    }
+
+    // MARK: - 繁體中文（港澳）演示
+
+    @MainActor
+    private static func insertHK(into context: ModelContext) {
+        let person = Person(
+            name: "陳少芳",
+            birthYear: "1940–2021",
+            summary: "香港唐樓長大，早年在茶餐廳和製衣廠打工。她存著每張工資單、街坊合照，還有子女小時候的成績表。",
+            story: "這是為了體驗「歲月回聲」而做的虛構示範檔案。陳少芳的人生是編的，但章節的骨架是真的：一段人生一個章節，配上當時的照片、聲音和幾句家常話。",
+            isDemo: true
+        )
+        context.insert(person)
+        person.coverImageFileName = importPhoto("demo_zh_cover", personID: person.id)
+        person.bgmFileName = "bgm_demo.m4a"
+
+        // 人物人生旁白
+        if let f = importAudio("demo_hk_person", personID: person.id) {
+            let note = VoiceNote(scope: .person, audioFileName: f, duration: 24)
+            note.person = person
+            context.insert(note)
+        }
+
+        // 第一章 唐樓童年
+        let n0 = makeNode("唐樓童年",
+                          yearRange: "1940–1953",
+                          summary: "在擠滿街坊的唐樓長大，樓下就是茶餐廳。",
+                          story: "我出世在香港舊區的唐樓，一家幾口住一間房，樓下是茶餐廳，隔籬是街坊。放學就在樓梯口做功課，聽住樓上人同伙計招呼客人。環境擠，可鄰里之間互相幫襯，那份熱鬧到現在都記得。",
+                          voice: "demo_hk_node_childhood", voiceDur: 20,
+                          order: 0, person: person, context: context)
+
+        addPhoto("demo_zh_childhood",
+                 caption: "舊樓門前，八歲那年",
+                 story: "這是我八歲，站在唐樓門前，身後是舊牆。",
+                 node: n0, person: person, order: 0, context: context)
+        addPhoto("demo_zh_c1",
+                 caption: "在街上玩耍",
+                 story: "夏天打著赤腳在街口跑，涼風一吹，舒服得很。",
+                 audio: "demo_hk_photo_c1",
+                 node: n0, person: person, order: 1, context: context)
+        addPhoto("demo_zh_c2",
+                 caption: "街坊的書塾",
+                 story: "課室就在茶餐廳旁，木課桌，一塊黑板，大家坐長板凳。",
+                 node: n0, person: person, order: 2, context: context)
+        addPhoto("demo_zh_c3",
+                 caption: "阿媽在洗衣",
+                 story: "阿媽蹲在石階上搓衣服，一下一下，聲音傳得很遠。",
+                 node: n0, person: person, order: 3, context: context)
+
+        addMessage("陳志強", role: "family",
+                   content: "阿家姐，你成日講那條街，我記得。那年夏天你把我從水裡拉上來，自己也濕了一身。",
+                   person: person, node: n0, photo: nil, context: context)
+
+        // 第二章 我們的婚禮
+        let n1 = makeNode("我們的婚禮",
+                          yearRange: "1962",
+                          summary: "一件紅裙，擺滿酒席，親戚街坊都來道賀。",
+                          story: "六二年冬天結的婚。紅裙是跟表姊借的，樓下擺了八圍酒席，牆上貼大紅喜字。他穿一件洗得發白的中山裝，站得筆直。結婚相是隔年才到照相館補影的。",
+                          voice: "demo_hk_node_wedding", voiceDur: 16,
+                          order: 1, person: person, context: context)
+
+        addPhoto("demo_zh_wedding",
+                 caption: "結婚當日，樓下",
+                 story: "結婚當日樓下擺酒席，親戚街坊都來了。",
+                 node: n1, person: person, order: 0, context: context)
+        addPhoto("demo_zh_w1",
+                 caption: "擺了八圍",
+                 story: "街坊圍坐方桌旁，牆上貼著大紅喜字。",
+                 node: n1, person: person, order: 1, context: context)
+        let w2 = addPhoto("demo_zh_w2",
+                          caption: "隔年補影的結婚相",
+                          story: "照相館補影的，他嫌自己站太直，像根竹竿。",
+                          audio: "demo_hk_photo_w2",
+                          node: n1, person: person, order: 2, context: context)
+        addPhoto("demo_zh_w3",
+                 caption: "陪嫁的木箱和被褥",
+                 story: "木箱、紅被褥、搪瓷臉盆，一樣一樣放好。",
+                 node: n1, person: person, order: 3, context: context)
+
+        addMessage("李桂芳", role: "family",
+                   content: "紅裙是我陪你去借的，你穿上就一直笑，新郎官站得比竹竿還直。",
+                   person: person, node: n1, photo: nil, context: context)
+        addMessage("李桂芳", role: "family",
+                   content: "這張補影的，你倆站得真端莊，像年畫裡的人。",
+                   person: person, node: nil, photo: w2, context: context)
+
+        // 第三章 打工的歲月
+        let n2 = makeNode("打工的歲月",
+                          yearRange: "1958–1990",
+                          summary: "在茶餐廳和製衣廠做了三十年，見盡街坊往來。",
+                          story: "五八年出來打工，先在茶餐廳做伙記，後來轉去製衣廠，一忙就是一整天。站久了雙腳浮腫，耳朵到現在還嗡嗡的。一班工友在一起，中午提著飯盒去飯堂，那是我年輕時最捱得苦的十幾年。",
+                          voice: "demo_hk_node_factory", voiceDur: 20,
+                          order: 2, person: person, context: context)
+
+        let worker = addPhoto("demo_zh_worker",
+                              caption: "車間的光景",
+                              story: "我在這個廠房做了三十年，閉着眼都知道哪件車線出了問題。",
+                              audio: "demo_hk_photo_worker",
+                              node: n2, person: person, order: 0, context: context)
+        addPhoto("demo_zh_k1",
+                 caption: "工友合影",
+                 story: "一班工友在廠門口合影，藍工裝、工作帽。",
+                 node: n2, person: person, order: 1, context: context)
+        addPhoto("demo_zh_k2",
+                 caption: "飯堂的飯盒",
+                 story: "中午提著飯盒去飯堂，工友湊一桌吃飯。",
+                 node: n2, person: person, order: 2, context: context)
+        addPhoto("demo_zh_k3",
+                 caption: "下班搭車回家",
+                 story: "下班路上一排人踩單車，路邊樹葉沙沙作響。",
+                 node: n2, person: person, order: 3, context: context)
+
+        addMessage("張玉梅", role: "family",
+                   content: "三班的工友都還記得你，廠房一鬧，你說話最響。",
+                   person: person, node: n2, photo: nil, context: context)
+        addMessage("張玉梅", role: "family",
+                   content: "這台機器我也熟，我們當年就是在它旁邊收的工。",
+                   person: person, node: nil, photo: worker, context: context)
+
+        // 第四章 晚年生活
+        let n3 = makeNode("晚年生活",
+                          yearRange: "1991–2021",
+                          summary: "屋企陽台晾著菜乾，孫仔孫女圍著桌子包點心。",
+                          story: "退休以後，我就在陽台種点菜，紅了就掛起來。孫仔孫女一回來，我就擀皮包水餃。日子慢，人也老了，可一家人坐在一起，心裡就安樂。",
+                          voice: "demo_hk_node_later", voiceDur: 15,
+                          order: 3, person: person, context: context)
+
+        let later = addPhoto("demo_zh_later",
+                             caption: "同孫仔孫女包水餃",
+                             story: "孫女包得歪歪扭扭，還非要放最中間。",
+                             audio: "demo_hk_photo_later",
+                             node: n3, person: person, order: 0, context: context)
+        addPhoto("demo_zh_l1",
+                 caption: "陽台晾的菜乾",
+                 story: "菜乾紅了就掛在陽台，一串一串。",
+                 node: n3, person: person, order: 1, context: context)
+        addPhoto("demo_zh_l2",
+                 caption: "公園歇息",
+                 story: "午後帶孫子在公園長椅上坐坐，曬太陽。",
+                 node: n3, person: person, order: 2, context: context)
+        addPhoto("demo_zh_l3",
+                 caption: "團年飯全家福",
+                 story: "一家人圍圓桌坐滿，桌上有魚有水餃。",
+                 node: n3, person: person, order: 3, context: context)
+
+        addMessage("王小梅", role: "family",
+                   content: "媽，陽台的菜乾還掛著，我們捨不得摘，等您回來。",
+                   person: person, node: n3, photo: nil, context: context)
+        addMessage("陳曉彤", role: "family",
+                   content: "婆婆，我而家都會包啦，就是沒您包得好看。",
+                   person: person, node: nil, photo: later, context: context)
+
+        // 人物级留言
+        addMessage("陳曉彤", role: "family",
+                   content: "婆婆，我哋留低您的照片和說話，掛住您就翻一翻。",
                    person: person, node: nil, photo: nil, context: context)
 
         try? context.save()

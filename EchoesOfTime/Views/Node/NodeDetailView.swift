@@ -372,10 +372,14 @@ struct NodeDetailView: View {
 
     private var photoMoreText: String {
         let hidden = max(0, photos.count - 6)
-        if appState.language == .zhHans {
+        switch appState.language {
+        case .zhHans:
             return photoExpanded ? "收起" : "展开全部 \(photos.count) 张（还有 \(hidden) 张）"
+        case .zhTW, .zhHK:
+            return photoExpanded ? "收起" : "展開全部 \(photos.count) 張（還有 \(hidden) 張）"
+        default:
+            return photoExpanded ? "Show less" : "Show all \(photos.count) photos"
         }
-        return photoExpanded ? "Show less" : "Show all \(photos.count) photos"
     }
 
     private func thumbnail(_ photo: Photo) -> some View {
